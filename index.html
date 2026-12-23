@@ -229,9 +229,8 @@ dialog.sheet[open]{animation:up .32s ease}
 .sheet .cls{position:absolute;top:14px;right:14px;z-index:2;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px)}
 .sheet .cls:focus:not(:focus-visible){outline:none}
 .pdg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-.pdi{align-self:stretch}
-.pdi{background:var(--bg2);min-height:100%;aspect-ratio:1;overflow:hidden}
-.pdi img,.pdi svg{width:100%;height:100%;object-fit:cover}
+.pdi{align-self:stretch;justify-self:stretch;background:var(--bg2);min-width:0;max-width:100%;min-height:0;height:100%;overflow:hidden}
+.pdi img,.pdi svg{display:block;width:100%;height:100%;object-fit:cover}
 .pdi img[src$="p_blueice_airport.jpg"]{object-position:center 70%}
 .pdc{padding:40px 40px 36px;display:flex;flex-direction:column;gap:14px}
 .pdc h2{font-size:clamp(28px,3.4vw,40px);font-weight:700}
@@ -241,7 +240,7 @@ dialog.sheet[open]{animation:up .32s ease}
 .pdl b{font-weight:600}
 .pdb{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
 .sib p{margin:8px 0;font-size:13px;color:var(--mute)}
-@media(max-width:760px){dialog.sheet{width:100%;max-width:100%;margin:auto 0 0;border-radius:22px 22px 0 0;max-height:92dvh}.pdg{grid-template-columns:minmax(0,1fr)}.pdi{aspect-ratio:4/3}.pdc{padding:24px 22px 32px}}
+@media(max-width:760px){dialog.sheet{width:100%;max-width:100%;margin:auto 0 0;border-radius:22px 22px 0 0;max-height:92dvh}.pdg{grid-template-columns:minmax(0,1fr)}.pdi{aspect-ratio:4/3;height:auto;min-height:0}.pdc{padding:24px 22px 32px}}
 
 /* 센터 소개 대화상자 */
 #co .in{padding:56px clamp(22px,4vw,48px) 40px}
