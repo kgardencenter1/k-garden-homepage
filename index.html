@@ -1515,7 +1515,7 @@ if(faqBox&&faqMore){const fq=[...faqBox.querySelectorAll('details')];fq.slice(5)
           t0:performance.now(),dur:5000,words:m.words,next:0,lit:0};
         bfP.x=x0;bfP.y=bfIntro.y0;bfP.ang=-20;bfMode='intro';
       }
-      function bfEnterRest(ms){bfMode='rest';bfRestUntil=performance.now()+ms;bfRestAng=bfRnd(-7,5);bfEl.classList.add('is-rest')}
+      function bfEnterRest(ms){bfMode='rest';bfRestUntil=performance.now()+ms+1400;bfRestAng=bfRnd(-7,5);bfEl.classList.remove('is-rest')}
       function bfTarget(){
         const mx=Math.max(70,bfW*0.1),my=Math.max(80,bfH*0.14);let tx,ty;
         if(Math.random()<0.45){tx=Math.random()<0.5?bfRnd(mx*0.8,bfW*0.2):bfRnd(bfW*0.8,bfW-mx*0.8);ty=Math.random()<0.5?bfRnd(my,bfH*0.24):bfRnd(bfH*0.68,bfH-my)}
@@ -1552,6 +1552,10 @@ if(faqBox&&faqMore){const fq=[...faqBox.querySelectorAll('details')];fq.slice(5)
         }else if(bfMode==='rest'){
           bfTurn(bfRestAng,dt,55,300);
           bfPose(bfP.x,bfP.y,bfP.ang);
+          if(!bfEl.classList.contains('is-rest')){
+            const gap=Math.abs(((bfRestAng-bfP.ang+540)%360)-180);
+            if(gap<12||now>=bfRestUntil-1500)bfEl.classList.add('is-rest');
+          }
           if(now>=bfRestUntil){bfEl.classList.remove('is-rest');bfMode='fly';bfFlights++;bfNewSeg()}
         }else{
           if(!bfSeg)bfNewSeg();
