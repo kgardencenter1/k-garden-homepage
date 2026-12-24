@@ -1520,13 +1520,16 @@ if(faqBox&&faqMore){const fq=[...faqBox.querySelectorAll('details')];fq.slice(5)
         if(Math.random()<0.45){tx=Math.random()<0.5?bfRnd(mx*0.8,bfW*0.2):bfRnd(bfW*0.8,bfW-mx*0.8);ty=Math.random()<0.5?bfRnd(my,bfH*0.24):bfRnd(bfH*0.68,bfH-my)}
         else{tx=bfRnd(mx,bfW-mx);ty=bfRnd(my,bfH-my)}
         if(Math.hypot(tx-bfP.x,ty-bfP.y)<Math.min(180,Math.min(bfW,bfH)*0.28)){tx=bfW-bfP.x;ty=bfClamp(bfH*0.5+(Math.random()-0.5)*bfH*0.4,my,bfH-my)}
+        tx=bfClamp(tx,mx,bfW-mx);ty=bfClamp(ty,my,bfH-my);
+        const ddx=tx-bfP.x,ddy=ty-bfP.y,dd=Math.hypot(ddx,ddy),maxStep=Math.min(820,Math.max(bfW,bfH)*0.5);
+        if(dd>maxStep){tx=bfP.x+ddx/dd*maxStep;ty=bfP.y+ddy/dd*maxStep}
         return {x:bfClamp(tx,mx,bfW-mx),y:bfClamp(ty,my,bfH-my)};
       }
       function bfNewSeg(){
         const t=bfTarget(),dx=t.x-bfP.x,dy=t.y-bfP.y,dist=Math.hypot(dx,dy)||1;
         const nx=-dy/dist,ny=dx/dist,amp=bfClamp(dist*0.16,22,84)*(Math.random()<0.5?-1:1);
         bfSeg={x0:bfP.x,y0:bfP.y,x1:bfP.x+dx*0.3+nx*amp,y1:bfP.y+dy*0.3+ny*amp,x2:bfP.x+dx*0.7-nx*amp*0.7,y2:bfP.y+dy*0.7-ny*amp*0.7,x3:t.x,y3:t.y,
-          t0:performance.now(),dur:bfClamp(dist/bfRnd(30,44)*1000,4200,15000),wob:bfRnd(1.1,1.9),wobT:bfRnd(0,6.28)};
+          t0:performance.now(),dur:bfClamp(dist/bfRnd(30,44)*1000,4200,30000),wob:bfRnd(1.1,1.9),wobT:bfRnd(0,6.28)};
       }
       function bfFrame(now){
         bfRaf=0;if(!bfOn)return;
