@@ -1495,6 +1495,7 @@ if(faqBox&&faqMore){const fq=[...faqBox.querySelectorAll('details')];fq.slice(5)
         return {words:rr,left:Math.min(...rr.map(v=>v.l)),right:Math.max(...rr.map(v=>v.r)),top:Math.min(...rr.map(v=>v.t)),bottom:Math.max(...rr.map(v=>v.b))};
       }
       function bfPose(x,y,deg){bfEl.style.transform=`translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) rotate(${deg.toFixed(1)}deg)`}
+      function bfTurn(target,dt,maxDeg,k){let da=((target-bfP.ang+540)%360)-180;const lim=Math.min(Math.abs(da)*Math.min(1,dt/k),maxDeg*dt/1000);bfP.ang+=da<0?-Math.min(Math.abs(da),lim):Math.min(Math.abs(da),lim)}
       function bfBez(seg,u){
         const om=1-u;
         const x=om*om*om*seg.x0+3*om*om*u*seg.x1+3*om*u*u*seg.x2+u*u*u*seg.x3;
@@ -1537,8 +1538,7 @@ if(faqBox&&faqMore){const fq=[...faqBox.querySelectorAll('details')];fq.slice(5)
         if(bfMode==='intro'&&bfIntro){
           const g=bfIntro,u=bfClamp((now-g.t0)/g.dur,0,1),e=u*u*(3-2*u),pt=bfBez(g,e);
           bfP.x=pt.x;bfP.y=pt.y+Math.sin(Math.PI*u)*Math.sin(u*Math.PI*2)*2.6;
-          const tAng=Math.atan2(pt.dy,pt.dx)*180/Math.PI+90;
-          let da=((tAng-bfP.ang+540)%360)-180;bfP.ang+=da*Math.min(1,dt/140);
+          bfTurn(Math.atan2(pt.dy,pt.dx)*180/Math.PI+90,dt,24,460);
           bfPose(bfP.x,bfP.y,bfP.ang);
           for(let i=g.next;i<g.words.length;i++){
             if(bfP.x+8>=g.words[i].cx){g.words[i].el.classList.add('lit');g.lit++;g.next=i+1}
@@ -1550,7 +1550,7 @@ if(faqBox&&faqMore){const fq=[...faqBox.querySelectorAll('details')];fq.slice(5)
             bfP.x=g.x3;bfP.y=g.y3;bfEnterRest(2500);
           }
         }else if(bfMode==='rest'){
-          let da=((bfRestAng-bfP.ang+540)%360)-180;bfP.ang+=da*Math.min(1,dt/260);
+          bfTurn(bfRestAng,dt,55,300);
           bfPose(bfP.x,bfP.y,bfP.ang);
           if(now>=bfRestUntil){bfEl.classList.remove('is-rest');bfMode='fly';bfFlights++;bfNewSeg()}
         }else{
@@ -1559,8 +1559,7 @@ if(faqBox&&faqMore){const fq=[...faqBox.querySelectorAll('details')];fq.slice(5)
           const e=u<0.5?2*u*u:1-Math.pow(-2*u+2,2)/2,pt=bfBez(bfSeg,e);
           const wob=Math.sin(now/1000*bfSeg.wob+bfSeg.wobT)*4.0*(0.4+Math.sin(Math.PI*u)*0.6);
           bfP.x=pt.x;bfP.y=pt.y+wob;
-          const tAng=Math.atan2(pt.dy,pt.dx)*180/Math.PI+90;
-          let da=((tAng-bfP.ang+540)%360)-180;bfP.ang+=da*Math.min(1,dt/170);
+          bfTurn(Math.atan2(pt.dy,pt.dx)*180/Math.PI+90,dt,22,560);
           bfPose(bfP.x,bfP.y,bfP.ang);
           if(u>=1){
             if(bfFlights>=bfRestEvery&&Math.random()<0.72){
