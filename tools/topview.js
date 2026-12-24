@@ -80,7 +80,7 @@
       var k=KINDS[i];
       s+='<symbol id="tv-'+k+'-'+u+'" viewBox="-50 -50 100 100" overflow="visible">'
         +'<ellipse cx="5" cy="7" rx="37" ry="34" fill="url(#tvS-sh-'+u+')"/>'
-        +'<image href="'+IMG+SRC[k]+'" x="-47" y="-47" width="94" height="94" preserveAspectRatio="xMidYMid meet" filter="url(#tvF-sh-'+u+')"/>'
+        +'<image href="'+IMG+SRC[k]+'" x="-50" y="-50" width="100" height="100" preserveAspectRatio="xMidYMid meet" filter="url(#tvF-sh-'+u+')"/>'
         +'</symbol>';
     }
     return s+'</defs>';
