@@ -195,8 +195,11 @@ body.fs-open{overflow:hidden}
   .line>*{flex:1 1 140px}
   footer{margin-top:36px}
 }
-@media(max-width:359px){
+@media(max-width:380px){
   .plan-ctrl .floor-tg button,.plan-ctrl .zoom-tg button{padding:6px 7px;font-size:12px}
+}
+@media(max-width:359px){
+  .plan-ctrl .floor-tg button,.plan-ctrl .zoom-tg button{padding:6px 7px;font-size:11px}
 }
 @media print{
   header,button,.btn,#msg,.noprint,.chips,.seg,.floor-row,.exchips,.fgroup,.qrow .pri,.plan-ctrl,.zoom-row,.zoom-hint,.plan-fs{display:none!important}
