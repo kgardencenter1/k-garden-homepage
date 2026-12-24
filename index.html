@@ -1287,7 +1287,7 @@ const openCo=()=>{const d=$('co');try{d.showModal()}catch(e){d.setAttribute('ope
 /* ===== v44: 사진 원본 확대 라이트박스 ===== */
 const lb=$('lb'),lbImg=$('lbImg'),lbCap=$('lbCap');
 const LB_SEL='#b2b .wcard img,#cases .sc figure img,#farm .fcard img,#location .locphotos img,#location .pet img';
-[...document.querySelectorAll(LB_SEL)].forEach(im=>{const f=im.closest('figure'),cap=f&&f.querySelector('figcaption');im.dataset.cap=cap?cap.textContent.replace(/\s+/g,' ').trim():(im.alt||'');im.tabIndex=0;im.setAttribute('role','button');im.setAttribute('aria-label','사진 원본 크게 보기'+(im.alt?' · '+im.alt:''))});
+[...document.querySelectorAll(LB_SEL)].forEach(im=>{const f=im.closest('figure'),cap=f&&f.querySelector('figcaption');im.dataset.cap=cap?([...cap.children].length?[...cap.children].map(el=>el.textContent.trim()).filter(Boolean).join(' · '):cap.textContent.replace(/\s+/g,' ').trim()):(im.alt||'');im.tabIndex=0;im.setAttribute('role','button');im.setAttribute('aria-label','사진 원본 크게 보기'+(im.alt?' · '+im.alt:''))});
 function openLB(im){lbImg.src=im.getAttribute('src');lbImg.alt=im.alt||'';lbCap.textContent=im.dataset.cap||'';try{if(!lb.open)lb.showModal()}catch(e){lb.setAttribute('open','')}}
 lb.addEventListener('click',e=>{if(e.target===lb||e.target.classList.contains('lb-in')||e.target.closest('[data-lb-close]'))lb.close()});
 
