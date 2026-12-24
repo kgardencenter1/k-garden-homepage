@@ -129,6 +129,36 @@ footer a{color:var(--ink-2)}
 #msg{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);width:max-content;max-width:90%;padding:12px 22px;color:#fff;background:rgba(29,29,31,.92);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-radius:999px;font-size:14.5px;font-weight:500;z-index:200;box-shadow:0 8px 28px rgba(0,0,0,.18)}
 #msg:empty{display:none}
 
+/* ---------- v51: 화단 배치도 와이드 확대 · 도면 보기 크기 전환 ---------- */
+.bed-lower{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:18px;align-items:start;margin:18px 0}
+.plan-box{padding:24px 26px 20px}
+.plan-ctrl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;margin:6px 0 12px}
+.plan-ctrl .floor-row{margin:0}
+.zoom-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.zoom-row>span{font-size:12.5px;font-weight:600;letter-spacing:.02em;color:var(--ink-2)}
+.zoom-tg{display:inline-flex;gap:2px;padding:3px;border-radius:999px;background:#e9e9eb}
+.zoom-tg button{min-height:44px;padding:6px 16px;font-size:13.5px;font-weight:600;border-radius:999px;background:transparent;color:#4a4a4e;border:none}
+.zoom-tg button:hover{background:rgba(255,255,255,.65);color:var(--ink)}
+.zoom-tg button[aria-pressed="true"]{background:#fff;color:var(--green);box-shadow:0 1px 4px rgba(0,0,0,.14)}
+.zoom-tg button[aria-pressed="true"]:hover{background:#fff;color:var(--green)}
+.plan-svg{display:block;width:100%;height:auto;max-height:68vh;border-radius:16px}
+.plan-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;scroll-behavior:smooth;border-radius:16px;padding-bottom:6px}
+.plan-scroll .plan-svg{max-height:none;border-radius:16px}
+.zoom-hint{display:flex;align-items:center;justify-content:center;gap:10px;margin:8px 2px 0;font-size:12.5px;color:var(--ink-3)}
+.zoom-hint .chip{min-height:40px;padding:6px 14px;font-size:13px}
+.plan-fs{position:fixed;inset:0;z-index:300;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(16,26,20,.58);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.plan-fs-card{width:min(1440px,100%);max-height:calc(100vh - 32px);overflow:auto;padding:20px 22px 16px;border-radius:28px;background:#fff;box-shadow:0 24px 80px rgba(0,0,0,.35)}
+.plan-fs-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.plan-fs-head .fs-title{font-size:24px;font-weight:700;letter-spacing:-.03em;margin:0;color:var(--ink);line-height:1.2}
+.plan-fs-head .fs-sub{color:var(--ink-2);font-size:14px;font-weight:500;margin:2px 0 0}
+.plan-fs-act{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.plan-fs-act .floor-row{margin:0}
+.fs-close{background:var(--green);color:#fff}
+.fs-close:hover{background:#173f2a}
+.plan-fs-body .plan-svg{max-height:calc(100vh - 200px);border-radius:18px}
+.plan-fs-cap{margin:8px 2px 0;font-size:12.5px;color:var(--ink-3);text-align:center}
+body.fs-open{overflow:hidden}
+
 /* ---------- 모바일 (390px) ---------- */
 @media(max-width:800px){
   header>div{flex-wrap:wrap;padding:8px 14px 4px;row-gap:6px;min-height:0;gap:8px}
@@ -142,6 +172,16 @@ footer a{color:var(--ink-2)}
   .hero{margin:14px auto 20px}
   .hero h1{font-size:clamp(28px,8.2vw,38px)}
   .grid{grid-template-columns:1fr;margin:18px 0}
+  .bed-lower{grid-template-columns:1fr;margin:14px 0}
+  .plan-box{padding:18px 16px 16px}
+  .plan-ctrl{flex-direction:column;align-items:flex-start;gap:8px}
+  .plan-head .big-k{font-size:22px}
+  .zoom-tg button{padding:6px 13px;font-size:13px}
+  .plan-fs{padding:8px}
+  .plan-fs-card{padding:14px 12px 12px;border-radius:22px}
+  .plan-fs-head .fs-title{font-size:20px}
+  .plan-fs-body .plan-svg{max-height:calc(100vh - 230px)}
+  .zoom-hint span{display:none}
   .box{padding:20px 18px}
   .big{padding:24px 20px}
   button,.btn{min-height:46px}
@@ -150,8 +190,8 @@ footer a{color:var(--ink-2)}
   footer{margin-top:36px}
 }
 @media print{
-  header,button,.btn,#msg,.noprint,.chips,.seg,.floor-row,.exchips,.fgroup,.qrow .pri{display:none!important}
-  .grid{display:block}
+  header,button,.btn,#msg,.noprint,.chips,.seg,.floor-row,.exchips,.fgroup,.qrow .pri,.plan-ctrl,.zoom-row,.zoom-hint,.plan-fs{display:none!important}
+  .grid,.bed-lower{display:block}
   body{background:#fff}
   .box{box-shadow:none;border:1px solid #ddd}
   .big{background:#fff!important;color:#000!important;border:1px solid #1b4d32;box-shadow:none}

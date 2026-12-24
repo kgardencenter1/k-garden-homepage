@@ -19,7 +19,7 @@
 <link rel="icon" type="image/png" href="../../images/logo_icon.png">
 <link rel="alternate" type="text/plain" href="../../llms.txt" title="AI Summary">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="../apple-tools.css?v=50">
+<link rel="stylesheet" href="../apple-tools.css?v=51">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://kgardencenter1.github.io/k-garden-homepage/"}, {"@type": "ListItem", "position": 2, "name": "정원 도구", "item": "https://kgardencenter1.github.io/k-garden-homepage/#tools"}, {"@type": "ListItem", "position": 3, "name": "울타리 수량 계산", "item": "https://kgardencenter1.github.io/k-garden-homepage/tools/hedge/"}]}</script>
 <style>
 #result>.box{margin-top:16px}
@@ -36,8 +36,8 @@
 <footer><b>전주 K가든센터</b>　<a href="tel:0632757777">063-275-7777</a><br>전북특별자치도 전주시 덕진구 정여립로 986 (만성동) · 월~토 08:30~17:30 (일요일 휴무)</footer>
 </main>
 <div role="status" id="msg"></div>
-<script src="../list.js?v=50"></script>
-<script src="../topview.js?v=50"></script>
+<script src="../list.js?v=51"></script>
+<script src="../topview.js?v=51"></script>
 <script type="module">
 /* K가든센터 정원 도구 3종 (v45) — 100% 브라우저(정적)에서 동작. 서버 호출·저장 없음. */
 const $=id=>document.getElementById(id),app=$('app'),TOOL=document.body.dataset.tool;
@@ -121,8 +121,8 @@ function bed(){
  let v=initial(),data=Array.isArray(v.d)?v.d.slice(0,10).filter(r=>Array.isArray(r)&&plants.some(p=>p.id===r[0])):[];
  const plant=id=>plants.find(p=>p.id===id)||plants[0],byName=n=>plants.find(p=>p.name===n)?.id||plants[0].id;
  if(!data.length)data=[[byName('써니스마라그'),4,70,2],[byName('매자나무'),5,55,1],[byName('수크령 리틀버니'),7,38,0]];
- let compare=null,floor='grass',tvSeq=0;
- app.innerHTML='<section class="hero"><p class="ey">정원 도구 02</p><h1>우리 집 화단 배치도</h1><p class="lede">위에서 본 평면도입니다. 원은 입력한 예상 폭을 나타냅니다. 처음 보이는 폭은 설계 예시입니다.</p></section><div class="grid"><div id="fields" class="box"><h2 class="card-t">화단 크기와 식물</h2><div class="pair">'+num('w','가로 (m)',v.w??5,.5,50,.1)+num('h','깊이 (m)',v.h??2.4,.5,30,.1)+'</div><div id="rows"></div><button type="button" id="plus">＋ 식물 추가</button></div><div id="plan"></div></div><div id="actions"></div>';
+ let compare=null,floor='grass',tvSeq=0,zoom='base',fsOpen=false;
+ app.innerHTML='<section class="hero"><p class="ey">정원 도구 02</p><h1>우리 집 화단 배치도</h1><p class="lede">위에서 본 평면도입니다. 원은 입력한 예상 폭을 나타냅니다. 처음 보이는 폭은 설계 예시입니다.</p></section><div id="plan"></div><div class="bed-lower"><div id="fields" class="box"><h2 class="card-t">화단 크기와 식물</h2><div class="pair">'+num('w','가로 (m)',v.w??5,.5,50,.1)+num('h','깊이 (m)',v.h??2.4,.5,30,.1)+'</div><div id="rows"></div><button type="button" id="plus">＋ 식물 추가</button></div><div id="side" class="stack"></div></div><div id="actions"></div>';
  const sides=['앞','중간','뒤'],colors=['#1b4d32','#c0567a','#6f8f3a','#8b6bb1','#c27c2e','#2b8c9e','#5b6fc9','#8a6b3e','#3f6fa8','#b25a86'];
  function rows(){
   $('rows').innerHTML=data.map(([id,n,w,z],i)=>'<div class="row"><label>식물 '+(i+1)+'<select>'+plants.map(p=>'<option value="'+p.id+'" '+(id===p.id?'selected':'')+'>'+e(p.name)+'</option>').join('')+'</select></label>'+num('n'+i,'수량',n,1,50)+num('d'+i,'폭(cm)',w,5,800)+pick('z'+i,'위치',sides,sides[z])+'<button type="button" class="del" aria-label="식물 삭제" data-i="'+i+'">−</button></div>').join('');
@@ -131,11 +131,11 @@ function bed(){
  function buildView(w,h,list){
   const uid='b'+(++tvSeq),grid=(TV?TV.defs(uid,floor,.025)+TV.floorRect(w,h,uid,floor,0,0,0):'')+'';
   const lay=bedLayout(w,h,list),dots=lay.dots,risk=lay.risk;
-  let svg='<svg role="img" aria-label="화단 위쪽이 뒤쪽입니다" viewBox="0 0 '+w+' '+h+'" style="width:100%;max-height:480px;border-radius:16px">'+grid;
+  let svg='<svg class="plan-svg" role="img" aria-label="화단 위쪽이 뒤쪽입니다" viewBox="0 0 '+w+' '+h+'">'+grid;
   for(let p of dots){
    const pp=plant(list[p.i][0]),kind=TV?TV.kindOf(pp.cat):'shrub';
    svg+=(TV?TV.plant(kind,p.x,p.y,p.r*0.96,p.i*7+p.x*3+p.y,uid):'');
-   svg+='<circle cx="'+p.x+'" cy="'+p.y+'" r="'+(p.r*.3)+'" fill="rgba(27,77,50,.86)"/><text text-anchor="middle" dominant-baseline="central" x="'+p.x+'" y="'+p.y+'" font-size="'+(p.r*.36)+'" font-weight="700" fill="#fff">'+(p.i+1)+'</text>';
+   svg+='<circle cx="'+p.x+'" cy="'+p.y+'" r="'+(p.r*.33)+'" fill="rgba(27,77,50,.88)"/><text text-anchor="middle" dominant-baseline="central" x="'+p.x+'" y="'+p.y+'" font-size="'+(p.r*.4)+'" font-weight="700" fill="#fff">'+(p.i+1)+'</text>';
    if(p.hit)svg+='<circle cx="'+p.x+'" cy="'+p.y+'" r="'+p.r+'" fill="none" stroke="#e5484d" stroke-width="'+Math.max(.03,p.r*.09)+'"/>';
   }
   svg+='</svg>';
@@ -144,23 +144,62 @@ function bed(){
   for(let z=2;z>=0;z--)list.forEach(([id,n,d,k],i)=>{if(k!==z)return;const total=groups[k]||0;
    const label=sides[k]+' · '+plant(id).name+' '+n+'주 · 폭 '+d+'cm'+(total>1?' · 중심 간격 '+(100*w/total).toFixed(1)+'cm':'');
    lines.push(label);notes.push('<div><b style="color:'+colors[i]+'">● '+(i+1)+'</b> '+e(label)+'</div>')});
-  const view='<div class="box"><div class="plan-head"><div><p class="big-k">'+w+' × '+h+'m</p><p class="big-sub">'+(w*h).toFixed(2)+'㎡ · '+dots.length+'주</p></div><small>위쪽이 화단 뒤</small></div><div class="floor-row"><span>바닥 색상</span>'+(TV?TV.toggle(floor):'')+'</div>'+svg+'<div class="notes">'+notes.join('')+'</div>'+(risk?'<p class="warn">빨간 테두리는 폭이 겹치거나 경계를 넘습니다.</p>':'<p class="ok-note">입력한 폭 기준으로 겹침이 없습니다.</p>')+'</div>';
-  return {html:view,lines,risk};
+  const n=dots.length;
+  return {svg,notes:notes.join(''),lines,risk,uid,n,w,h};
+ }
+ function overlay(fs){
+  return '<div class="plan-fs" id="planFs" role="dialog" aria-modal="true" aria-label="화단 배치도 전체 화면">'
+   +'<div class="box plan-fs-card">'
+   +'<div class="plan-fs-head"><div><p class="fs-title">'+fs.w+' × '+fs.h+'m</p><p class="fs-sub">'+(fs.w*fs.h).toFixed(2)+'㎡ · '+fs.n+'주 · 위쪽이 화단 뒤</p></div>'
+   +'<div class="plan-fs-act"><div class="floor-row"><span>바닥 색상</span>'+(TV?TV.toggle(floor):'')+'</div><button type="button" class="fs-close" id="fsClose" aria-label="전체 화면 닫기">닫기 ✕</button></div></div>'
+   +'<div class="plan-fs-body">'+fs.svg+'</div>'
+   +'<p class="plan-fs-cap">ESC 키 또는 닫기 버튼으로 돌아갑니다 · 이 화면에서도 잔디·바크를 바꿀 수 있습니다</p>'
+   +'</div></div>';
  }
  function draw(){
   const w=+$('w').value,h=+$('h').value;
-  if([...$('fields').querySelectorAll('input')].some(x=>!x.validity.valid)){$('plan').textContent='크기와 수량을 확인해 주세요.';$('actions').innerHTML='';return}
+  if([...$('fields').querySelectorAll('input')].some(x=>!x.validity.valid)){$('plan').innerHTML='<div class="box"><p class="warn">크기와 수량을 확인해 주세요.</p></div>';$('side').innerHTML='';$('actions').innerHTML='';document.body.classList.remove('fs-open');return}
   data=Array.from($('rows').children,x=>{let [id,n,d,z]=x.querySelectorAll('input,select');return [id.value,+n.value,+d.value,z.selectedIndex]});
   const cur=buildView(w,h,data);
-  const cmp=compare?buildView(compare.w,compare.h,compare.data).html:'<div class="box tip"><h2>두 가지 안을 비교하세요</h2><p class="muted">현재 안을 고정하고 식물 수량이나 위치를 바꾸세요. 같은 줄은 입력한 순서로 균등 배치합니다.</p></div>';
-  $('plan').innerHTML='<div class="stack">'+cur.html+cmp+'</div>';
+  const cmp=compare?buildView(compare.w,compare.h,compare.data):null;
+  const fsv=fsOpen?buildView(w,h,data):null;
+  const zbtn=(k,label)=>'<button type="button" data-zoom="'+k+'" aria-pressed="'+((k==='full')?fsOpen:(!fsOpen&&zoom===k))+'">'+label+'</button>';
+  const zoomBar='<div class="zoom-row"><span>도면 보기 크기</span><div class="zoom-tg" role="group" aria-label="도면 보기 크기">'+zbtn('base','기본')+zbtn('wide','크게 1.5×')+zbtn('full','전체 화면')+'</div></div>';
+  const riskNote=cur.risk?'<p class="warn">빨간 테두리는 폭이 겹치거나 경계를 넘습니다.</p>':'<p class="ok-note">입력한 폭 기준으로 겹침이 없습니다.</p>';
+  let planSvg=cur.svg;
+  if(zoom==='wide'&&!fsOpen){
+   planSvg='<div class="plan-scroll" tabindex="0" aria-label="확대한 화단 도면 가로 스크롤"><div class="plan-zoom" style="width:150%">'+cur.svg+'</div></div>'
+    +'<div class="zoom-hint"><button type="button" class="chip" data-scroll="-1" aria-label="도면 왼쪽으로 이동">← 왼쪽</button><span>옆으로 밀거나 버튼으로 이동</span><button type="button" class="chip" data-scroll="1" aria-label="도면 오른쪽으로 이동">오른쪽 →</button></div>';
+  }
+  $('plan').innerHTML='<div class="box plan-box"><div class="plan-head"><div><p class="big-k">'+w+' × '+h+'m</p><p class="big-sub">'+(w*h).toFixed(2)+'㎡ · '+cur.n+'주</p></div><small>위쪽이 화단 뒤</small></div>'
+   +'<div class="plan-ctrl"><div class="floor-row"><span>바닥 색상</span>'+(TV?TV.toggle(floor):'')+'</div>'+zoomBar+'</div>'
+   +planSvg+riskNote+'</div>'
+   +(fsv?overlay(fsv):'');
+  let side='<div class="box"><h2 class="card-t">배치 요약</h2><div class="notes">'+cur.notes+'</div></div>';
+  if(cmp){
+   side+='<div class="box compare-box"><div class="plan-head"><div><p class="big-k">비교 안 · '+compare.w+' × '+compare.h+'m</p><p class="big-sub">'+(compare.w*compare.h).toFixed(2)+'㎡ · '+cmp.n+'주</p></div><small>위쪽이 화단 뒤</small></div>'
+    +'<div class="floor-row"><span>바닥 색상</span>'+(TV?TV.toggle(floor):'')+'</div>'+cmp.svg
+    +'<div class="notes">'+cmp.notes+'</div>'+(cmp.risk?'<p class="warn">빨간 테두리는 폭이 겹치거나 경계를 넘습니다.</p>':'<p class="ok-note">입력한 폭 기준으로 겹침이 없습니다.</p>')+'</div>';
+  }else{
+   side+='<div class="box tip"><h2>두 가지 안을 비교하세요</h2><p class="muted">현재 안을 고정하고 식물 수량이나 위치를 바꾸세요. 같은 줄은 입력한 순서로 균등 배치합니다.</p></div>';
+  }
+  $('side').innerHTML=side;
   $('actions').innerHTML='<div class="keep-row"><button type="button" id="keep">'+(compare?'비교 해제':'현재 안 고정하기')+'</button></div>'+action;
   $('keep').onclick=()=>{compare=compare?null:{w,h,data:data.map(r=>r.slice())};draw()};
   actions({w,h,d:data},'화단 '+w+' × '+h+'m\n'+cur.lines.join('\n')+(cur.risk?'\n폭 조정 필요':''));
+  document.body.classList.toggle('fs-open',fsOpen);
+  if(fsOpen&&$('fsClose'))$('fsClose').focus();
  }
  $('rows').onclick=ev=>{if(ev.target.dataset.i!==undefined&&data.length>1){data.splice(+ev.target.dataset.i,1);rows();draw()}};
  $('plus').onclick=()=>{data.push([byName('호스타'),1,35,0]);rows();draw()};
- $('plan').addEventListener('click',ev=>{const fb=ev.target.closest('[data-floor]');if(fb){floor=fb.dataset.floor;draw()}});
+ $('plan').addEventListener('click',ev=>{
+  const fb=ev.target.closest('[data-floor]');if(fb){floor=fb.dataset.floor;draw();return}
+  const zb=ev.target.closest('[data-zoom]');if(zb){const z=zb.dataset.zoom;if(z==='full')fsOpen=!fsOpen;else{fsOpen=false;zoom=z}draw();return}
+  const sb=ev.target.closest('[data-scroll]');if(sb){const sc=$('plan').querySelector('.plan-scroll');if(sc)sc.scrollBy({left:(+sb.dataset.scroll)*sc.clientWidth*0.6,behavior:'smooth'});return}
+  if(ev.target.closest('#fsClose')||ev.target.id==='planFs'){fsOpen=false;draw()}
+ });
+ $('side').addEventListener('click',ev=>{const fb=ev.target.closest('[data-floor]');if(fb){floor=fb.dataset.floor;draw()}});
+ document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&fsOpen){fsOpen=false;draw()}});
  $('fields').oninput=draw;rows();draw();
 }
 function start(){
