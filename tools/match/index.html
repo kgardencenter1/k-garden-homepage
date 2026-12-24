@@ -115,7 +115,7 @@ const KL={easy:'초보 OK',normal:'보통 관리',high:'손길 필요'};
 const GL={fast:'빨리 자람',slow:'천천히 자람',normal:'보통 성장'};
 const CL={hardy:'노지 월동',protect:'겨울 보온',indoor:'실내 월동'};
 const PL={safe:'반려동물 안전(확인)',check:'반려동물 독성 확인 필요',caution:'반려동물 섭취 주의'};
-const GROUPNAME={purpose:'목적',sun:'햇빛',season:'계절',size:'공간 크기',pot:'화분/노지',care:'관리',growth:'생장',cold:'월동',appeal:'어필',pet:'반려동물'};
+const GROUPNAME={purpose:'목적',sun:'햇빛',season:'계절',size:'공간 크기',pot:'화분/노지',care:'관리',growth:'생장',cold:'월동',appeal:'어필',pet:'반려동물',nameQ:'품목'};
 function labelOf(k,v){
   if(k==='size')return SL[v]||v;
   if(k==='care')return KL[v]||v;
@@ -124,8 +124,8 @@ function labelOf(k,v){
   if(k==='pot')return v==='true'?'화분·베란다 가능':'노지 권장';
   return v;
 }
-function emptyCond(){return {purpose:[],sun:[],season:[],size:[],pot:[],care:[],growth:[],cold:[],appeal:[],pet:false,qa:null,query:'',skipSun:false,skipSpace:false}}
-function cloneCond(c){const o=emptyCond();for(const k of ['purpose','sun','season','size','pot','care','growth','cold','appeal'])o[k]=c[k].slice();o.pet=c.pet;o.qa=c.qa;o.query=c.query;o.skipSun=c.skipSun;o.skipSpace=c.skipSpace;return o}
+function emptyCond(){return {purpose:[],sun:[],season:[],size:[],pot:[],care:[],growth:[],cold:[],appeal:[],pet:false,nameQ:'',qa:null,query:'',skipSun:false,skipSpace:false}}
+function cloneCond(c){const o=emptyCond();for(const k of ['purpose','sun','season','size','pot','care','growth','cold','appeal'])o[k]=c[k].slice();o.pet=c.pet;o.nameQ=c.nameQ||'';o.qa=c.qa;o.query=c.query;o.skipSun=c.skipSun;o.skipSpace=c.skipSpace;return o}
 function hasAny(a,b){return a.some(x=>b.includes(x))}
 
 /* ---------- 실전 원예 Q&A 백과 (손님용 + 현장 직원·사장님 참고) ---------- */
@@ -193,7 +193,17 @@ function parseQA(t){
 }
 
 /* ---------- 자연어 복합 의도 파싱 ---------- */
-function parseIntent(t){
+function detectName(t,plants){
+  if(!plants||!plants.length) return '';
+  const tt=t.replace(/\s+/g,'');
+  let best='';
+  for(const p of plants){ const n=p.name.replace(/\s+/g,''); if(n.length>=2&&tt.includes(n)&&n.length>best.length) best=n; }
+  if(best) return best;
+  const skip=/^(단풍|나무|꽃나무|정원|화단|그늘|양지|반음지|향기|열매|초록|상록|봄꽃|여름꽃|가을꽃|겨울꽃|울타리|화분|베란다|실내|마당|조경|수종|식물|강아지|고양이|반려동물)$/;
+  for(const tok of t.split(/\s+/)){ const k=tok.replace(/[^\uAC00-\uD7A3A-Za-z]/g,''); if(k.length>=2&&k.length<=6&&!skip.test(k)){ const cc=plants.filter(p=>{const h=(p.name+' '+(p.group||'')+' '+p.cat).replace(/\s+/g,'');return h.includes(k)}).length; if(cc>=1&&cc<=40) return k; } }
+  return '';
+}
+function parseIntent(t,plants){
   t=(t||'').replace(/\s+/g,' ').trim();
   const c=emptyCond(); c.qa=parseQA(t); c.query=t;
   const add=(k,v)=>{if(!c[k].includes(v))c[k].push(v)};
@@ -241,12 +251,14 @@ function parseIntent(t){
   if(/(향기|향이|향\s*좋|꽃향|냄새|향긋|방향)/.test(t)) add('appeal','향기');
   if(/(나비|새가|새들|새\s*모이|벌|곤충)/.test(t)) add('appeal','나비·새 유인');
   if(/(공기정화|공기를?\s*정화|미세먼지|공기\s*맑)/.test(t)) add('appeal','공기정화');
+  c.nameQ=detectName(t,plants||[]);
   return c;
 }
 
 /* ---------- 조건 일치 판정·점수화 ---------- */
 function passes(p,c,mode){
   if(c.pet&&p.pet==='caution') return false;
+  if(c.nameQ&&!((p.name+' '+(p.group||'')+' '+p.cat).replace(/\s+/g,'').includes(c.nameQ))) return false;
   for(const k of ['purpose','season','appeal']) if(c[k].length&&!hasAny(c[k],p[k])) return false;
   for(const k of ['care','growth','cold']) if(c[k].length&&!c[k].includes(p[k])) return false;
   if(c.size.length&&!c.size.includes(p.size)) return false;
@@ -275,7 +287,7 @@ function rankPlants(plants,c){
   const base=plants.filter(p=>p.stock!=='품절');
   const excludedCaution=c.pet?base.filter(p=>p.pet==='caution').length:0;
   const cur=cloneCond(c); const mode={sunPartial:false}; const relaxed=[];
-  const steps=[['appeal','어필'],['growth','생장 속도'],['care','관리 난이도'],['season','계절'],['purpose','목적'],['sunPartial',''],['sun','햇빛'],['cold','월동'],['size','공간 크기'],['pot','화분/노지']];
+  const steps=[['appeal','어필'],['growth','생장 속도'],['care','관리 난이도'],['season','계절'],['purpose','목적'],['sunPartial',''],['sun','햇빛'],['cold','월동'],['size','공간 크기'],['pot','화분/노지'],['nameQ','품목']];
   let rows=base.filter(p=>passes(p,cur,mode));
   let i=0;
   while(rows.length===0&&i<steps.length){
@@ -357,6 +369,7 @@ function badgesOf(p,c,used){
 }
 function buildCopyText(c,ris){
   const parts=[];
+  if(c.nameQ) parts.push('품목: '+c.nameQ);
   for(const k of ['purpose','sun','season','size','pot','care','growth','cold','appeal']) for(const v of c[k]) parts.push(GROUPNAME[k]+': '+labelOf(k,v));
   if(c.pet) parts.push('반려동물: 섭취 주의 수종 제외');
   const names=ris.slice(0,12).map(r=>r.p.name);
@@ -459,6 +472,7 @@ function match(){
       for(const v of st[k]) pills+='<button type="button" class="pill" data-rm="'+k+'|'+e(v)+'"><b>'+GROUPNAME[k]+'</b> '+e(labelOf(k,v))+' <span aria-hidden="true">✕</span></button>';
     }
     if(st.pet) pills+='<button type="button" class="pill" data-rm="pet|1"><b>반려동물</b> 섭취 주의 수종 제외 <span aria-hidden="true">✕</span></button>';
+    if(st.nameQ) pills+='<button type="button" class="pill" data-rm="nameQ|'+e(st.nameQ)+'"><b>품목</b> '+e(st.nameQ)+' <span aria-hidden="true">✕</span></button>';
     $('detected').innerHTML=pills?'<div class="pills" style="margin-top:10px"><span class="muted">감지된 조건</span>'+pills+'</div>':'<p class="pnote">문장을 입력하거나 예시 문장·상세 필터로 조건을 골라 주세요.</p>';
     /* 스마트 반문 최대 2개 */
     let asks='';
@@ -469,13 +483,13 @@ function match(){
     /* 질문형 Q&A 카드 (맨 위) */
     $('qaTop').innerHTML=st.qa?qaCardHTML(st.qa):'';
     /* 결과 */
-    const hasCond=['purpose','sun','season','size','pot','care','growth','cold','appeal'].some(k=>st[k].length)||st.pet;
+    const hasCond=['purpose','sun','season','size','pot','care','growth','cold','appeal'].some(k=>st[k].length)||st.pet||!!st.nameQ;
     let relNote='';
     if(!hasCond){
       lastRows=[]; lastInfo=null;
       $('why').textContent=st.qa?'':'조건을 조금 더 알려 주세요';
       $('relaxnote').innerHTML='';
-      $('out').innerHTML='<div class="box" style="grid-column:1/-1"><p>'+(st.qa?'위 답변 카드를 참고하시고, 원하는 조건(예: 햇빛·목적·화분)을 문장이나 상세 필터로 더해 주시면 어울리는 식물을 추천해 드립니다.':'예시 문장을 누르거나 상세 필터로 조건을 골라 주세요. 문장으로 적으시면 조건을 자동으로 뽑아 드립니다.')+'</p></div>';
+      $('out').innerHTML='<div class="box" style="grid-column:1/-1"><p>'+(st.qa?'위 답변 카드를 참고하시고, 원하는 조건(예: 햇빛·목적·화분)을 문장이나 상세 필터로 더해 주시면 어울리는 식물을 추천해 드립니다.':'예시 문장을 누르거나 상세 필터로 조건을 골라 주세요. 문장으로 적으시면 조건을 자동으로 뽑아 드립니다.')+'</p>'+(st.query&&st.query.length>1?noticeHTML('🔎 찾으시는 품종이 대표 도감 262종에 없을 수 있습니다. '):'')+'</div>';
       $('morewrap').innerHTML='';
     }else{
       const info=rankPlants(plants,st);
@@ -500,7 +514,7 @@ function match(){
     $('copyAll').onclick=()=>{ if(!lastRows.length){msg('먼저 조건을 골라 추천을 받아 주세요.');return} copy(buildCopyText(st,lastRows)); };
   }
   function runText(text){
-    const parsed=parseIntent(text);
+    const parsed=parseIntent(text,plants);
     st=Object.assign(emptyCond(),parsed);
     shown=12; render();
   }
@@ -513,7 +527,7 @@ function match(){
     if(d.q!==undefined){inp.value=d.q;runText(d.q);return}
     if(d.qa!==undefined){const qa=parseQA(d.qa);if(qa){st.qa=qa;inp.value=d.qa;shown=12;render()}return}
     if(d.qaClose!==undefined){st.qa=null;render();return}
-    if(d.rm!==undefined){const i=d.rm.indexOf('|'),k=d.rm.slice(0,i),v=d.rm.slice(i+1);if(k==='pet')st.pet=false;else st[k]=st[k].filter(x=>x!==v);shown=12;render();return}
+    if(d.rm!==undefined){const i=d.rm.indexOf('|'),k=d.rm.slice(0,i),v=d.rm.slice(i+1);if(k==='pet')st.pet=false;else if(k==='nameQ')st.nameQ='';else st[k]=st[k].filter(x=>x!==v);shown=12;render();return}
     if(d.add!==undefined){const i=d.add.indexOf('|'),k=d.add.slice(0,i),v=d.add.slice(i+1);toggleCond(st,k,v);shown=12;render();return}
     if(d.qSun!==undefined){if(d.qSun==='잘 모름')st.skipSun=true;else{st.sun=[d.qSun];st.skipSun=false}shown=12;render();return}
     if(d.qSpace!==undefined){const v=d.qSpace;if(v==='skip')st.skipSpace=true;else if(v==='pot'){st.pot=['true'];st.skipSpace=false}else{st.size=[v];st.skipSpace=false}shown=12;render();return}
