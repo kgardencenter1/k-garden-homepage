@@ -485,50 +485,33 @@ dialog.lb::backdrop{background:rgba(0,0,0,.78)}
 .tools4 small{display:none}
 }
 
-/* ===== v49: 노랑나비 1마리 비행 효과 (v52: 실물 노랑나비 · 비행/휴식 옆모습 · 인트로 문구 reveal · 순수 인라인 SVG · 클릭 방해 0) ===== */
-.bfly-layer{position:fixed;inset:0;z-index:999;pointer-events:none;overflow:hidden;contain:layout style}
-.bfly-layer.is-off{display:none}
-.bfly{position:absolute;left:0;top:0;width:50px;height:50px;margin:-25px 0 0 -25px;will-change:transform;opacity:0;transition:opacity .6s ease;transform:translate3d(-200px,-200px,0)}
-.bfly.on{opacity:1}
-.bfly-art{position:relative;width:100%;height:100%;perspective:220px}
-.bf-flying,.bf-resting{position:absolute;inset:0;transition:opacity .35s ease}
-.bf-flying{opacity:1;filter:drop-shadow(0 2.5px 2.5px rgba(70,52,8,.24))}
-.bf-resting{opacity:0;filter:drop-shadow(0 2px 2.4px rgba(64,50,10,.26))}
-.bfly.is-rest .bf-flying{opacity:0}
-.bfly.is-rest .bf-flying .bfly-wingwrap{animation-play-state:paused}
-.bfly.is-rest .bf-resting{opacity:1}
-.bfly-wingwrap{position:absolute;top:0;width:50%;height:100%;will-change:transform}
-.bfly-wr{left:50%;transform-origin:0% 57%;animation:bfFlapR .9s cubic-bezier(.37,0,.63,1) infinite}
-.bfly-wl{left:0;transform-origin:100% 57%;animation:bfFlapL .9s cubic-bezier(.37,0,.63,1) infinite}
-.bfly-wing{display:block;width:100%;height:100%;overflow:visible}
-.bfly-wl .bfly-wing{transform:scaleX(-1)}
-.bfly-core{position:absolute;inset:0;z-index:2}
-.bfly-core svg{display:block;width:100%;height:100%;overflow:visible}
-.bf-resting svg{display:block;width:100%;height:100%;overflow:visible;transform-origin:73% 63%;animation:bfBreathe 3.4s ease-in-out infinite}
-@keyframes bfFlapR{0%,100%{transform:rotateY(62deg)}50%{transform:rotateY(-18deg)}}
-@keyframes bfFlapL{0%,100%{transform:rotateY(-62deg)}50%{transform:rotateY(18deg)}}
-@keyframes bfBreathe{0%,100%{transform:rotate(-1.1deg) scale(1)}50%{transform:rotate(1.1deg) scale(1.012)}}
-/* 인트로: 히어로 문구 단어별 reveal — 나비 X 위치에 맞춰 식물로 → 행복을 → 디자인합니다. */
-.hero h1 .h1w{display:inline-block;position:relative;opacity:1;transition:opacity .9s ease,text-shadow .9s ease}
-.hero h1.h1-intro .h1w{opacity:.28;text-shadow:0 2px 18px rgba(0,0,0,.22)}
-.hero h1.h1-intro .h1w.lit{opacity:1;text-shadow:0 2px 18px rgba(0,0,0,.4),0 0 20px rgba(255,238,120,.6)}
-.hero h1 .h1w::after{content:"";position:absolute;left:-8%;right:-8%;top:2%;bottom:-2%;z-index:-1;border-radius:44% 56% 52% 48%;background:radial-gradient(ellipse at 50% 55%,rgba(255,243,120,.62) 0%,rgba(224,240,130,.34) 44%,rgba(255,243,120,0) 74%);opacity:0;transform:scaleX(.4);pointer-events:none}
-.hero h1.h1-intro .h1w.lit::after{animation:h1Sweep 1.6s ease-out both}
-@keyframes h1Sweep{0%{opacity:0;transform:scaleX(.35) translateX(-14%)}30%{opacity:1}100%{opacity:0;transform:scaleX(1.3) translateX(8%)}}
-.hero h1.h1-instant .h1w,.hero h1.h1-instant .h1w::after{transition:none!important;animation:none!important}
-.bfly-tg{position:fixed;right:14px;bottom:18px;z-index:1000;width:32px;height:32px;padding:0;border-radius:50%;border:1px solid rgba(0,0,0,.10);background:rgba(255,255,255,.58);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 2px 10px rgba(0,0,0,.10);font-size:16px;line-height:1;cursor:pointer;display:grid;place-items:center;opacity:.82;transition:opacity .2s,background .2s;color:#1d1d1f}
-.bfly-tg:hover{opacity:1;background:rgba(255,255,255,.86)}
-.bfly-tg span{display:block;line-height:1}
-.bfly-tg[aria-pressed="false"]{opacity:.42}
-.bfly-tg[aria-pressed="false"] span{filter:grayscale(1);opacity:.6}
-.bfly-tg[aria-pressed="false"]::after{content:"";position:absolute;left:7px;right:7px;top:50%;height:1.5px;margin-top:-.75px;border-radius:2px;background:currentColor;opacity:.75;transform:rotate(-38deg);pointer-events:none}
-@media(prefers-color-scheme:dark){.bfly-tg{background:rgba(28,28,30,.62);border-color:rgba(255,255,255,.16);color:#f5f5f7}.bfly-tg:hover{background:rgba(44,44,46,.86)}}
-@media(max-width:820px){
-.bfly{width:38px;height:38px;margin:-19px 0 0 -19px}
-.bfly-art{perspective:180px}
-.bfly-tg{right:10px;bottom:calc(92px + env(safe-area-inset-bottom));width:30px;height:30px;font-size:15px}
+/* ===== v54: V14 명품 레몬 노랑나비 — #h1 황금빛 --light-x 스윕 · 3D matrix 날갯짓 · 짧은 활공 · flightToggle ===== */
+#h1 .read-line{display:inline-block;width:max-content;max-width:100%}
+@media(max-width:760px){#h1 .read-line{display:block}}
+@supports ((background-clip:text) or (-webkit-background-clip:text)){
+ @media (prefers-reduced-motion:no-preference) and (forced-colors:none){
+  #h1.following .read-line{
+   background-image:linear-gradient(90deg,#fff calc(var(--light-x) - 2.45em),#fff5c4 calc(var(--light-x) - 1.25em),#ffe66a calc(var(--light-x) - .38em),#ffea80 var(--light-x),#fffbe8 calc(var(--light-x) + .95em),#fff calc(var(--light-x) + 1.35em));
+   -webkit-background-clip:text;background-clip:text;color:transparent
+  }
+  #h1.following .read-line::selection{color:white;background:#21573a}
+ }
 }
-@media(prefers-reduced-motion:reduce){.bfly-layer,.bfly-tg{display:none!important}}
+.garden-title{width:fit-content;max-width:100%;margin-top:-16px}
+.flight{position:relative;width:100%;height:clamp(56px,5.5vw,76px);pointer-events:none;z-index:1}
+.sulphur{position:absolute;top:0;left:0;width:clamp(34px,3.3vw,48px);aspect-ratio:1;transform:translate(110%,40%) rotate(-30deg);pointer-events:none;will-change:transform}
+.sulphur svg{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 2px 2px #21330852)}
+@media(max-width:760px){.garden-title{margin-top:-11px}.flight{height:52px}.sulphur{width:32px}}
+#flightToggle{position:absolute;right:12px;bottom:12px;z-index:2;border:0;border-radius:50%;height:44px;width:44px;display:grid;place-items:center;padding:0;background:transparent;color:white;cursor:pointer}
+#flightToggle::before{content:"";position:absolute;inset:10px;border-radius:50%;background:#102b1c45;transition:background .2s}
+#flightToggle svg{position:relative;width:14px;height:14px;opacity:.77;filter:drop-shadow(0 1px 1px #11241588)}
+#flightToggle .play,#flightToggle.paused .stop{display:none}
+#flightToggle.paused .play{display:block}
+#flightToggle:is(:hover,:focus-visible)::before{background:#102b1ca6}
+#flightToggle:is(:hover,:focus-visible) svg{opacity:1}
+#flightToggle:focus-visible{outline:2px solid white;outline-offset:-4px}
+@media(max-width:760px){#flightToggle{top:12px;bottom:auto;right:12px}}
+@media(prefers-reduced-motion:reduce){#flightToggle{display:none}}
 </style>
 </head>
 <body>
@@ -577,12 +560,38 @@ dialog.lb::backdrop{background:rgba(0,0,0,.78)}
 <section class="hero-wrap" aria-labelledby="h1">
 <div class="hero">
 <img class="hero-bg" src="images/season_spring.jpg" alt="전주 만성동 K가든센터 약 1,500평 전시장 전경, 봄철 화목류와 상록 침엽수 포트묘가 진열된 매장" width="1400" height="1050" fetchpriority="high">
+<button id="flightToggle" type="button" aria-label="나비 움직임 멈추기" title="나비 움직임 멈추기"><svg viewBox="0 0 16 16" aria-hidden="true"><rect class="stop" x="3" y="3" width="10" height="10" rx="1" fill="none" stroke="currentColor" stroke-width="1.8"/><path class="play" d="M4 2L14 8 4 14Z" fill="currentColor"/></svg></button>
 <div class="hero-in">
 <p class="hero-ey">전주 만성동 · K가든센터</p>
-<h1 id="h1">식물로 행복을 <span class="nw">디자인합니다.</span></h1>
+<div class="garden-title"><div class="flight" aria-hidden="true"><div class="sulphur"><svg viewBox="0 0 100 100" focusable="false">
+<defs>
+<radialGradient id="sunwing" cx="10%" cy="82%" r="98%">
+<stop stop-color="#f6bd00"/><stop offset=".28" stop-color="#ffdf00"/><stop offset=".67" stop-color="#fff323"/><stop offset=".94" stop-color="#fff867"/><stop offset="1" stop-color="#ffef16"/>
+</radialGradient>
+<linearGradient id="hindGold" x1=".05" y1=".1" x2=".7" y2=".96">
+<stop stop-color="#f3b700"/><stop offset=".48" stop-color="#ffe70a"/><stop offset=".93" stop-color="#fff451"/><stop offset="1" stop-color="#ffe011"/>
+</linearGradient>
+<g id="halfWing" stroke-linejoin="round">
+<path d="M50 48 Q66 38 83 50 C91 58 81 76 69 80 C58 84 52 76 50 61Z" fill="url(#hindGold)" stroke="#e6b813" stroke-width=".8"/>
+<path d="M51 52 Q61 58 63 80 M52 51 Q65 58 76 75 M53 50 Q68 55 83 65" fill="none" stroke="#d5a500" stroke-opacity=".42" stroke-width=".65"/>
+<path d="M50 54 C52 40 69 19 87 13 Q96 10 96 21 C96 34 88 50 78 54 Q65 59 50 54Z" fill="url(#sunwing)" stroke="#f7ca06" stroke-width=".85"/>
+<path d="M57 39 Q71 19 88 13 Q95 11 95 18 Q88 16 78 22 T57 39" fill="#fffda5" opacity=".78"/>
+<path d="M51 52 Q67 30 91 17 M51 52 Q72 36 94 30 M51 53 Q72 46 88 44 M51 54 Q65 53 79 53 M70 33 L82 20" fill="none" stroke="#e3b400" opacity=".49" stroke-width=".65"/>
+<path d="M84 14 Q99 6 95 29 L93 23 91 25 91 19 88 19 89 16Z" fill="#a47d06" opacity=".74"/>
+<ellipse cx="73" cy="37" rx="1.65" ry="2.2" fill="#a67605" transform="rotate(28 73 37)"/>
+<ellipse cx="68" cy="64" rx="2" ry="2.4" fill="#fffbc2"/>
+</g></defs>
+<g id="sunRight"><use href="#halfWing"/></g>
+<g id="sunLeft" transform="translate(100 0) scale(-1 1)"><use href="#halfWing"/></g>
+<g fill="#58450b"><path d="M50 72Q46 60 48 46H52Q54 60 50 72" fill="#c49b04"/>
+<ellipse cx="50" cy="48" rx="2.6" ry="8"/><circle cx="50" cy="38.5" r="2.65"/>
+<path d="M49 39Q47 30 41 25 M51 39Q53 30 59 25" stroke="#4a3a04" stroke-width="1.15" fill="none"/>
+<circle cx="41" cy="25" r="1.12"/><circle cx="59" cy="25" r="1.12"/>
+<path d="M49 43L49 52" stroke="#ffe85b" stroke-width="1.3"/></g></svg></div></div>
+<h1 id="h1"><span class="read-line">식물로 행복을</span> <span class="nw read-line">디자인합니다.</span></h1></div>
 <div class="hero-points">
 <p>1,500여 평 전시장 · 1만 평 생산농장</p>
-<p>한 그루 구매부터 정원 디자인 무료 상담·시공까지</p>
+<p>한 그루 구매부터 정원 디자인 무료상담·시공까지</p>
 </div>
 <p class="hero-status" id="openStatus"><span id="openTxt">⚪ 영업시간 안내 · 월~토 08:30~17:30 (일요일 휴무)</span></p>
 <div class="hero-btns">
@@ -1061,55 +1070,6 @@ dialog.lb::backdrop{background:rgba(0,0,0,.78)}
 </nav>
 
 
-<!-- v49: 노랑나비 1마리 비행 효과 (v52: 실물 노랑나비 · 비행 상면 + 휴식 옆모습 · 순수 인라인 SVG 장식용) -->
-<div class="bfly-layer" id="bflyLayer" aria-hidden="true">
-<div class="bfly" id="bfly">
-<div class="bfly-art">
-<div class="bf-flying">
-<div class="bfly-wingwrap bfly-wl"><svg class="bfly-wing" viewBox="0 0 28 56" aria-hidden="true" focusable="false">
-<defs><radialGradient id="bfWingL" cx="2%" cy="56%" r="98%"><stop offset="0" stop-color="#f2c800"/><stop offset=".45" stop-color="#ffe100"/><stop offset="1" stop-color="#fff300"/></radialGradient></defs>
-<path d="M1.6,29.6 C4.0,17.6 12.0,5.6 21.2,1.9 C25.0,0.5 27.7,2.3 27.4,6.8 C26.8,15.0 22.6,23.0 16.2,28.8 C12.0,32.4 5.8,31.6 1.6,29.6 Z" fill="url(#bfWingL)" stroke="#e2ba00" stroke-width=".55" stroke-linejoin="round"/>
-<path d="M1.2,31.6 C8.6,31.6 18.4,34.2 24.2,39.8 C27.8,43.6 28.0,49.8 24.0,53.2 C19.6,56.8 11.0,55.6 5.6,50.6 C2.0,47.0 0.8,39.4 1.2,31.6 Z" fill="url(#bfWingL)" stroke="#e2ba00" stroke-width=".55" stroke-linejoin="round"/>
-<g fill="none" stroke="#c9a200" stroke-width=".55" stroke-linecap="round" opacity=".68"><path d="M2.6,28.4 C8.6,20.0 16.4,10.6 24.8,4.6"/><path d="M2.8,29.2 C10.8,23.6 19.2,17.2 25.8,10.6"/><path d="M3.4,29.8 C11.2,28.0 19.4,25.2 25.0,19.8"/><path d="M4.6,30.6 C10.2,30.7 15.8,29.9 20.2,27.2"/><path d="M2.2,33.0 C10.0,36.0 17.4,40.8 22.0,47.8"/><path d="M2.4,34.8 C8.4,39.4 13.8,44.0 17.2,50.6"/><path d="M2.8,37.0 C6.4,41.2 9.8,45.0 12.0,49.0"/></g>
-<circle cx="20.2" cy="12.4" r="1.1" fill="#7d5e16" opacity=".9"/>
-</svg></div>
-<div class="bfly-wingwrap bfly-wr"><svg class="bfly-wing" viewBox="0 0 28 56" aria-hidden="true" focusable="false">
-<defs><radialGradient id="bfWingR" cx="2%" cy="56%" r="98%"><stop offset="0" stop-color="#f2c800"/><stop offset=".45" stop-color="#ffe100"/><stop offset="1" stop-color="#fff300"/></radialGradient></defs>
-<path d="M1.6,29.6 C4.0,17.6 12.0,5.6 21.2,1.9 C25.0,0.5 27.7,2.3 27.4,6.8 C26.8,15.0 22.6,23.0 16.2,28.8 C12.0,32.4 5.8,31.6 1.6,29.6 Z" fill="url(#bfWingR)" stroke="#e2ba00" stroke-width=".55" stroke-linejoin="round"/>
-<path d="M1.2,31.6 C8.6,31.6 18.4,34.2 24.2,39.8 C27.8,43.6 28.0,49.8 24.0,53.2 C19.6,56.8 11.0,55.6 5.6,50.6 C2.0,47.0 0.8,39.4 1.2,31.6 Z" fill="url(#bfWingR)" stroke="#e2ba00" stroke-width=".55" stroke-linejoin="round"/>
-<g fill="none" stroke="#c9a200" stroke-width=".55" stroke-linecap="round" opacity=".68"><path d="M2.6,28.4 C8.6,20.0 16.4,10.6 24.8,4.6"/><path d="M2.8,29.2 C10.8,23.6 19.2,17.2 25.8,10.6"/><path d="M3.4,29.8 C11.2,28.0 19.4,25.2 25.0,19.8"/><path d="M4.6,30.6 C10.2,30.7 15.8,29.9 20.2,27.2"/><path d="M2.2,33.0 C10.0,36.0 17.4,40.8 22.0,47.8"/><path d="M2.4,34.8 C8.4,39.4 13.8,44.0 17.2,50.6"/><path d="M2.8,37.0 C6.4,41.2 9.8,45.0 12.0,49.0"/></g>
-<circle cx="20.2" cy="12.4" r="1.1" fill="#7d5e16" opacity=".9"/>
-</svg></div>
-<div class="bfly-core"><svg viewBox="0 0 56 56" aria-hidden="true" focusable="false">
-<defs><linearGradient id="bfBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6e98a"/><stop offset=".5" stop-color="#cdd36b"/><stop offset="1" stop-color="#aeb94f"/></linearGradient></defs>
-<g fill="none" stroke="#5a4a20" stroke-width="1" stroke-linecap="round"><path d="M27.3,25.6 C25.9,19.4 23.8,12.6 21.4,7.8"/><path d="M28.7,25.6 C30.1,19.4 32.2,12.6 34.6,7.8"/></g>
-<g fill="#5a4a20"><circle cx="21.3" cy="7.5" r="1.05"/><circle cx="34.7" cy="7.5" r="1.05"/></g>
-<path d="M25.7,35.6 C25.2,40.0 26.1,44.6 28.0,47.8 C29.9,44.6 30.8,40.0 30.3,35.6 C29.4,34.2 26.6,34.2 25.7,35.6 Z" fill="url(#bfBody)"/>
-<g fill="none" stroke="#b4bc58" stroke-width=".45" stroke-linecap="round" opacity=".55"><path d="M26.2,38.8 C27.4,39.4 28.6,39.4 29.8,38.8"/><path d="M26.2,41.4 C27.4,42.0 28.6,42.0 29.8,41.4"/><path d="M26.6,43.8 C27.5,44.3 28.5,44.3 29.4,43.8"/></g>
-<ellipse cx="28.0" cy="32.2" rx="2.9" ry="5.1" fill="url(#bfBody)"/>
-<circle cx="28.0" cy="26.9" r="2.15" fill="#d2d97a"/>
-<circle cx="27.25" cy="26.55" r="0.48" fill="#4d4318"/><circle cx="28.75" cy="26.55" r="0.48" fill="#4d4318"/>
-</svg></div>
-</div>
-<div class="bf-resting"><svg viewBox="0 0 56 56" aria-hidden="true" focusable="false">
-<defs><linearGradient id="bfRestWing" x1="1" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#f0dd2e"/><stop offset=".5" stop-color="#f4ee56"/><stop offset="1" stop-color="#eef273"/></linearGradient><linearGradient id="bfRestHind" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e3d93a"/><stop offset="1" stop-color="#d3da52"/></linearGradient><linearGradient id="bfRestBody" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2e58a"/><stop offset="1" stop-color="#b3c162"/></linearGradient></defs>
-<path d="M41.0,33.4 C35.0,37.0 27.4,38.4 21.4,40.0 C17.6,41.0 16.2,43.6 18.4,45.8 C22.4,49.4 31.0,48.4 37.0,44.6 C39.6,42.8 40.9,38.8 41.0,33.4 Z" fill="url(#bfRestHind)" stroke="#d2c434" stroke-width=".5" stroke-linejoin="round" opacity=".9"/>
-<path d="M41.4,33.8 C37.4,23.4 29.4,11.6 19.2,6.0 C16.0,4.2 13.2,5.8 12.8,9.4 C12.2,17.6 14.2,27.4 19.2,36.0 C24.0,44.0 31.6,46.4 36.8,42.8 C39.6,40.6 41.3,37.4 41.4,33.8 Z" fill="url(#bfRestWing)" stroke="#d8c832" stroke-width=".55" stroke-linejoin="round"/>
-<g fill="none" stroke="#c9bd2e" stroke-width=".55" stroke-linecap="round" opacity=".7"><path d="M41.0,34.0 C35.4,25.4 27.4,15.4 18.8,8.8"/><path d="M40.9,34.4 C34.4,28.4 26.0,21.2 16.4,15.6"/><path d="M40.8,34.8 C33.2,31.4 24.2,27.4 15.2,24.4"/><path d="M40.7,35.2 C32.6,34.7 24.0,33.8 16.2,32.4"/><path d="M40.4,35.8 C33.2,38.0 25.8,39.6 18.8,39.8"/><path d="M39.8,36.6 C35.0,40.0 29.8,42.4 25.0,43.2"/></g>
-<path d="M19.4,6.6 C29.6,12.2 37.6,24.0 41.5,34.0" fill="none" stroke="#6f6420" stroke-width="1" stroke-linecap="round" stroke-dasharray=".1 2.5" opacity=".45"/>
-<g><circle cx="16.2" cy="9.6" r="0.54" fill="#7a6a1c" opacity=".58"/><circle cx="14.6" cy="13.0" r="0.48" fill="#7a6a1c" opacity=".58"/><circle cx="13.9" cy="16.6" r="0.54" fill="#7a6a1c" opacity=".58"/><circle cx="14.0" cy="20.2" r="0.48" fill="#7a6a1c" opacity=".58"/><circle cx="14.7" cy="24.0" r="0.54" fill="#7a6a1c" opacity=".58"/><circle cx="15.9" cy="27.8" r="0.48" fill="#7a6a1c" opacity=".58"/><circle cx="17.5" cy="31.4" r="0.54" fill="#7a6a1c" opacity=".58"/><circle cx="19.6" cy="34.8" r="0.48" fill="#7a6a1c" opacity=".58"/><circle cx="22.0" cy="38.0" r="0.54" fill="#7a6a1c" opacity=".58"/><circle cx="24.8" cy="40.6" r="0.48" fill="#7a6a1c" opacity=".58"/><circle cx="27.8" cy="42.4" r="0.54" fill="#7a6a1c" opacity=".58"/><circle cx="31.0" cy="43.2" r="0.48" fill="#7a6a1c" opacity=".58"/><circle cx="19.2" cy="13.4" r="0.36" fill="#7a6a1c" opacity=".58"/><circle cx="17.8" cy="18.4" r="0.36" fill="#7a6a1c" opacity=".58"/><circle cx="17.7" cy="23.8" r="0.36" fill="#7a6a1c" opacity=".58"/><circle cx="19.4" cy="28.8" r="0.36" fill="#7a6a1c" opacity=".58"/><circle cx="22.4" cy="33.4" r="0.36" fill="#7a6a1c" opacity=".58"/><circle cx="26.0" cy="36.8" r="0.36" fill="#7a6a1c" opacity=".58"/><circle cx="22.0" cy="42.4" r="0.42" fill="#7a6a1c" opacity=".58"/><circle cx="26.8" cy="44.4" r="0.42" fill="#7a6a1c" opacity=".58"/><circle cx="31.4" cy="44.8" r="0.36" fill="#7a6a1c" opacity=".58"/></g>
-<g fill="none" stroke="#a3c06a" stroke-width=".8" stroke-linecap="round"><path d="M40.6,38.2 C39.4,41.6 38.0,44.8 36.4,47.6"/><path d="M42.2,38.4 C42.0,41.8 41.4,44.8 40.4,47.4"/><path d="M43.0,36.8 C44.4,39.6 45.2,42.2 45.6,44.8"/></g>
-<g fill="none" stroke="#6b5a26" stroke-width=".85" stroke-linecap="round"><path d="M44.2,31.6 C46.8,26.8 49.6,22.4 53.4,19.4"/><path d="M43.3,32.4 C46.4,28.8 49.6,25.4 53.8,22.8"/></g>
-<g fill="#6b5a26"><circle cx="53.5" cy="19.3" r=".95"/><circle cx="53.9" cy="22.7" r=".95"/></g>
-<path d="M43.0,33.4 C44.4,34.4 44.2,36.8 43.2,38.8 C41.4,42.4 37.2,46.4 33.6,47.6 C32.8,46.2 34.4,43.4 36.6,40.6 C38.8,37.8 40.8,34.8 43.0,33.4 Z" fill="url(#bfRestBody)"/>
-<circle cx="43.5" cy="32.6" r="2.1" fill="#d6d97a"/>
-<circle cx="44.35" cy="32.15" r="0.52" fill="#4a4118"/>
-</svg></div>
-</div>
-</div>
-</div>
-<button type="button" class="bfly-tg" id="bflyTg" aria-label="나비 효과 끄기" aria-pressed="true" title="나비 효과 끄기"><span aria-hidden="true">🦋</span></button>
-
 <div class="toast" id="toast" role="status" aria-live="polite"><span id="toastT"></span><button type="button" id="toastB">메모 보기</button></div>
 
 <script>
@@ -1458,143 +1418,83 @@ const faqBox=$('faqList'),faqMore=$('faqMore');
 if(faqBox&&faqMore){const fq=[...faqBox.querySelectorAll('details')];fq.slice(5).forEach(d=>d.classList.add('fx'));
   faqMore.addEventListener('click',()=>{const open=faqBox.classList.toggle('open');faqMore.setAttribute('aria-expanded',String(open));faqMore.textContent=open?'자주 묻는 질문 접기':'자주 묻는 질문 더 보기 ('+(fq.length-5)+'개 더)';if(!open)faqBox.scrollIntoView({block:'start'});});}
 
-/* ===== v49: 노랑나비 비행 (v52) — 실물 나비 · 인트로 문구 reveal · 3배 느린 우아한 베지어 비행 · 휴식 옆모습 · 메모리 상태만 ===== */
+/* ===== v54: 명품 레몬 노랑나비 (V14 엔진) — #h1 황금빛 --light-x 스윕 · 3D matrix 날갯짓 · 짧은 활공 · 유영 업그레이드 ===== */
 {
-  const bfLayer=$('bflyLayer'),bfEl=$('bfly'),bfTg=$('bflyTg');
-  const BF_RM=window.matchMedia?window.matchMedia('(prefers-reduced-motion: reduce)'):null;
-  if(bfLayer&&bfEl&&bfTg){
-    if(BF_RM&&BF_RM.matches){bfLayer.classList.add('is-off')}else{
-      let bfOn=true,bfRaf=0,bfLast=0,bfW=innerWidth,bfH=innerHeight,bfMode='fly',bfRestAng=0,bfRestUntil=0,bfFlights=0,bfRestEvery=2;
-      const bfRnd=(a,b)=>a+Math.random()*(b-a),bfClamp=(v,a,b)=>Math.max(a,Math.min(b,v));
-      const bfResize=()=>{bfW=innerWidth;bfH=innerHeight};addEventListener('resize',bfResize,{passive:true});
-      const bfP={x:0,y:0,ang:-20};
-      let bfSeg=null,bfIntro=null;
-      /* --- 히어로 문구 단어 스팬 (인트로 reveal: 식물로 → 행복을 → 디자인합니다.) --- */
-      const bfH1=$('h1');
-      let bfWords=[];
-      function bfWrapWords(){
-        if(!bfH1||bfWords.length)return;
-        [...bfH1.childNodes].forEach(n=>{
-          if(n.nodeType===3){
-            const frag=document.createDocumentFragment();
-            n.textContent.split(/(\s+)/).forEach(p=>{
-              if(!p)return;
-              if(/^\s+$/.test(p)){frag.appendChild(document.createTextNode(p));return}
-              const sp=document.createElement('span');sp.className='h1w';sp.textContent=p;frag.appendChild(sp);bfWords.push(sp);
-            });
-            bfH1.replaceChild(frag,n);
-          }else if(n.nodeType===1&&n.textContent.trim()){
-            n.classList.add('h1w');bfWords.push(n);
-          }
-        });
-      }
-      function bfLightAll(){if(!bfH1)return;bfH1.classList.add('h1-instant');bfH1.classList.remove('h1-intro');bfWords.forEach(w=>w.classList.add('lit'));setTimeout(()=>bfH1.classList.remove('h1-instant'),80)}
-      function bfMeasure(){
-        const rr=bfWords.map(w=>{const r=w.getBoundingClientRect();return {el:w,cx:r.left+r.width/2,l:r.left,r:r.right,t:r.top,b:r.bottom}});
-        if(!rr.length)return null;
-        return {words:rr,left:Math.min(...rr.map(v=>v.l)),right:Math.max(...rr.map(v=>v.r)),top:Math.min(...rr.map(v=>v.t)),bottom:Math.max(...rr.map(v=>v.b))};
-      }
-      function bfPose(x,y,deg){bfEl.style.transform=`translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) rotate(${deg.toFixed(1)}deg)`}
-      function bfTurn(target,dt,maxDeg,k){let da=((target-bfP.ang+540)%360)-180;const lim=Math.min(Math.abs(da)*Math.min(1,dt/k),maxDeg*dt/1000);bfP.ang+=da<0?-Math.min(Math.abs(da),lim):Math.min(Math.abs(da),lim)}
-      function bfBez(seg,u){
-        const om=1-u;
-        const x=om*om*om*seg.x0+3*om*om*u*seg.x1+3*om*u*u*seg.x2+u*u*u*seg.x3;
-        const y=om*om*om*seg.y0+3*om*om*u*seg.y1+3*om*u*u*seg.y2+u*u*u*seg.y3;
-        const dx=3*om*om*(seg.x1-seg.x0)+6*om*u*(seg.x2-seg.x1)+3*u*u*(seg.x3-seg.x2);
-        const dy=3*om*om*(seg.y1-seg.y0)+6*om*u*(seg.y2-seg.y1)+3*u*u*(seg.y3-seg.y2);
-        return {x,y,dx,dy};
-      }
-      /* --- 인트로: 문구 왼쪽 끝 → 글자 위/주위 S자(5초) → 오른쪽 끝에서 옆모습으로 2.5초 휴식 --- */
-      function bfStartIntro(){
-        const m=bfMeasure();
-        if(!m||window.scrollY>innerHeight*0.6){bfLightAll();return}
-        bfH1.classList.add('h1-intro');
-        const cy=(m.top+m.bottom)/2,hh=m.bottom-m.top,amp=Math.max(24,hh*0.5+8);
-        const x0=bfClamp(m.left-52,12,bfW*0.22),x3=bfClamp(m.right+46,bfW*0.6,bfW-28);
-        bfIntro={x0,y0:cy+hh*0.06,x1:x0+(x3-x0)*0.33,y1:cy-amp,x2:x0+(x3-x0)*0.66,y2:cy+amp*0.8,x3,y3:cy-hh*0.06,
-          t0:performance.now(),dur:5000,words:m.words,next:0,lit:0};
-        bfP.x=x0;bfP.y=bfIntro.y0;bfP.ang=-20;bfMode='intro';
-      }
-      function bfEnterRest(ms){bfMode='rest';bfRestUntil=performance.now()+ms+1400;bfRestAng=bfRnd(-7,5);bfEl.classList.remove('is-rest')}
-      function bfTarget(){
-        const mx=Math.max(70,bfW*0.1),my=Math.max(80,bfH*0.14);let tx,ty;
-        if(Math.random()<0.45){tx=Math.random()<0.5?bfRnd(mx*0.8,bfW*0.2):bfRnd(bfW*0.8,bfW-mx*0.8);ty=Math.random()<0.5?bfRnd(my,bfH*0.24):bfRnd(bfH*0.68,bfH-my)}
-        else{tx=bfRnd(mx,bfW-mx);ty=bfRnd(my,bfH-my)}
-        if(Math.hypot(tx-bfP.x,ty-bfP.y)<Math.min(180,Math.min(bfW,bfH)*0.28)){tx=bfW-bfP.x;ty=bfClamp(bfH*0.5+(Math.random()-0.5)*bfH*0.4,my,bfH-my)}
-        tx=bfClamp(tx,mx,bfW-mx);ty=bfClamp(ty,my,bfH-my);
-        const ddx=tx-bfP.x,ddy=ty-bfP.y,dd=Math.hypot(ddx,ddy),maxStep=Math.min(820,Math.max(bfW,bfH)*0.5);
-        if(dd>maxStep){tx=bfP.x+ddx/dd*maxStep;ty=bfP.y+ddy/dd*maxStep}
-        return {x:bfClamp(tx,mx,bfW-mx),y:bfClamp(ty,my,bfH-my)};
-      }
-      function bfNewSeg(){
-        const t=bfTarget(),dx=t.x-bfP.x,dy=t.y-bfP.y,dist=Math.hypot(dx,dy)||1;
-        const nx=-dy/dist,ny=dx/dist,amp=bfClamp(dist*0.16,22,84)*(Math.random()<0.5?-1:1);
-        bfSeg={x0:bfP.x,y0:bfP.y,x1:bfP.x+dx*0.3+nx*amp,y1:bfP.y+dy*0.3+ny*amp,x2:bfP.x+dx*0.7-nx*amp*0.7,y2:bfP.y+dy*0.7-ny*amp*0.7,x3:t.x,y3:t.y,
-          t0:performance.now(),dur:bfClamp(dist/bfRnd(30,44)*1000,4200,30000),wob:bfRnd(1.1,1.9),wobT:bfRnd(0,6.28)};
-      }
-      function bfFrame(now){
-        bfRaf=0;if(!bfOn)return;
-        if(!bfLast)bfLast=now;const dt=Math.min(80,now-bfLast);bfLast=now;
-        if(bfMode==='intro'&&bfIntro){
-          const g=bfIntro,u=bfClamp((now-g.t0)/g.dur,0,1),e=u*u*(3-2*u),pt=bfBez(g,e);
-          bfP.x=pt.x;bfP.y=pt.y+Math.sin(Math.PI*u)*Math.sin(u*Math.PI*2)*2.6;
-          bfTurn(Math.atan2(pt.dy,pt.dx)*180/Math.PI+90,dt,24,460);
-          bfPose(bfP.x,bfP.y,bfP.ang);
-          for(let i=g.next;i<g.words.length;i++){
-            if(bfP.x+8>=g.words[i].cx){g.words[i].el.classList.add('lit');g.lit++;g.next=i+1}
-          }
-          if(u>=1){
-            for(let i=g.next;i<g.words.length;i++){g.words[i].el.classList.add('lit');g.lit++}
-            g.next=g.words.length;
-            setTimeout(()=>{if(bfOn&&bfH1)bfH1.classList.remove('h1-intro')},1700);
-            bfP.x=g.x3;bfP.y=g.y3;bfEnterRest(2500);
-          }
-        }else if(bfMode==='rest'){
-          bfTurn(bfRestAng,dt,55,300);
-          bfPose(bfP.x,bfP.y,bfP.ang);
-          if(!bfEl.classList.contains('is-rest')){
-            const gap=Math.abs(((bfRestAng-bfP.ang+540)%360)-180);
-            if(gap<12||now>=bfRestUntil-1500)bfEl.classList.add('is-rest');
-          }
-          if(now>=bfRestUntil){bfEl.classList.remove('is-rest');bfMode='fly';bfFlights++;bfNewSeg()}
-        }else{
-          if(!bfSeg)bfNewSeg();
-          const u=bfClamp((now-bfSeg.t0)/bfSeg.dur,0,1);
-          const e=u<0.5?2*u*u:1-Math.pow(-2*u+2,2)/2,pt=bfBez(bfSeg,e);
-          const wob=Math.sin(now/1000*bfSeg.wob+bfSeg.wobT)*4.0*(0.4+Math.sin(Math.PI*u)*0.6);
-          bfP.x=pt.x;bfP.y=pt.y+wob;
-          bfTurn(Math.atan2(pt.dy,pt.dx)*180/Math.PI+90,dt,22,560);
-          bfPose(bfP.x,bfP.y,bfP.ang);
-          if(u>=1){
-            if(bfFlights>=bfRestEvery&&Math.random()<0.72){
-              bfRestEvery=bfFlights+Math.floor(bfRnd(2.4,3.4));bfEnterRest(bfRnd(2300,3200));
-            }else{bfFlights++;bfNewSeg()}
-          }
-        }
-        bfRaf=requestAnimationFrame(bfFrame);
-      }
-      const bfStop=()=>{bfOn=false;if(bfRaf)cancelAnimationFrame(bfRaf);bfRaf=0;bfEl.classList.remove('on','is-rest');bfLayer.classList.add('is-off');bfLightAll();bfMode='fly';bfIntro=null};
-      const bfStart=()=>{bfOn=true;bfMode='fly';bfSeg=null;bfIntro=null;bfEl.classList.remove('is-rest');bfLightAll();bfLayer.classList.remove('is-off');bfEl.classList.add('on');bfLast=performance.now();if(!bfRaf)bfRaf=requestAnimationFrame(bfFrame)};
-      /* 초기 등장: 히어로 문구 왼쪽에서 시작 (폰트 준비 후 인트로 1회) */
-      bfWrapWords();bfResize();
-      let bfY0=Math.min(bfH*0.6,520);
-      if(bfH1){const r=bfH1.getBoundingClientRect();if(r.height)bfY0=bfClamp(r.bottom-Math.min(90,bfH*0.12),bfH*0.2,bfH*0.72)}
-      bfP.x=bfClamp(bfW*0.07,36,bfW*0.2);bfP.y=bfClamp(bfY0,bfH*0.2,bfH*0.72);bfP.ang=-20;
-      let bfBegun=false;
-      const bfBegin=()=>{if(bfBegun||!bfOn)return;bfBegun=true;bfEl.classList.add('on');bfStartIntro();bfPose(bfP.x,bfP.y,bfP.ang);bfLast=0;bfRaf=requestAnimationFrame(bfFrame)};
-      if(document.fonts&&document.fonts.ready&&document.fonts.ready.then){
-        Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,900))]).then(bfBegin);setTimeout(bfBegin,1300);
-      }else{bfBegin()}
-      bfTg.addEventListener('click',()=>{
-        bfOn=!bfOn;
-        bfTg.setAttribute('aria-pressed',String(bfOn));
-        bfTg.setAttribute('aria-label',bfOn?'나비 효과 끄기':'나비 효과 켜기');
-        bfTg.title=bfOn?'나비 효과 끄기':'나비 효과 켜기';
-        if(bfOn)bfStart();else bfStop();
-      });
-      if(BF_RM&&BF_RM.addEventListener)BF_RM.addEventListener('change',e=>{if(e.matches)bfStop()});
+  // Lemon butterfly — smooth flight, changing wing angles and short glides.
+  ;(()=>{
+   const field=document.querySelector('.flight'), insect=field.firstElementChild
+   const right=$('sunRight'),left=$('sunLeft'),button=$('flightToggle')
+   const reduce=matchMedia('(prefers-reduced-motion: reduce)')
+   const title=$('h1'), phrases=Array.from(title.querySelectorAll('.read-line'))
+   let segments=[],readingWidth=0,split=false
+   function measureTitle(){
+    const bounds=field.getBoundingClientRect()
+    const boxes=phrases.map(el=>el.getBoundingClientRect())
+    split=boxes[1].top-boxes[0].top>boxes[0].height*.5
+    let advance=0
+    segments=boxes.map((box,i)=>{
+     const offset=split?advance:box.left-bounds.left
+     advance+=box.width
+     return {el:phrases[i],offset}
+    })
+    readingWidth=split?advance:bounds.width
+   }
+   function follow(u,x){
+    const forward=sin(u)>0 && !reduce.matches
+    title.classList.toggle('following',forward)
+    if(!forward)return
+    // On two lines, unfold the heading into a single reading path.
+    const progress=split?(.5-.5*cos(u))*readingWidth:x
+    const easeOut=Math.max(0,(-cos(u)-.92)/.08)
+    const easeIn=Math.max(0,(cos(u)-.97)/.03)
+    const cursor=progress+easeOut*145-easeIn*100
+    for(const {el,offset} of segments)el.style.setProperty('--light-x',(cursor-offset).toFixed(1)+'px')
+   }
+   const {sin,cos}=Math
+   let w=0,h=0,t=0,travel=0,frame=0,last=0,paused=false,visible=true
+   function draw(){
+    const u=travel+.22
+    const x=w*(.50-.451*cos(u))
+    follow(u,x)
+    const y=h*(.51+.082*sin(3*u+.25)+.026*sin(1.3*t))
+    const effort=.48+.36*sin(1.04*t-.5)
+    const phase=7.6*t+.5*sin(1.2*t)
+    const beat=(.5-.5*cos(phase))**1.35
+    const fold=.16+.045*sin(1.2*t)+effort*(.07+.94*beat)
+    const bank=.12*sin(u+.3)
+    const yaw=36*sin(u)
+    const scale=.92+.04*sin(u)
+    const rise=.32*effort*sin(phase-.7)+.6*sin(1.2*t)
+    insect.style.transform='translate3d('+x+'px,'+(y+rise)+'px,0) translate(-50%,-50%) rotate('+yaw+'deg) scale('+scale+')'
+    function wing(el,side){
+     const angle=fold+side*bank
+     const a=side*Math.max(.14,cos(angle)),b=-.19*sin(angle)
+     el.setAttribute('transform','matrix('+a+' '+b+' 0 1 '+(50-50*a)+' '+(-50*b)+')')
     }
-  }
+    wing(left,-1);wing(right,1)
+   }
+   function size(){w=field.clientWidth;h=field.clientHeight;measureTitle();draw()}
+   function tick(now){
+    if(last){const dt=Math.min(.05,(now-last)/1000);t+=dt;travel+=dt*Math.min(.128,62/Math.max(1,w))}
+    last=now;draw();frame=requestAnimationFrame(tick)
+   }
+   function update(){
+    cancelAnimationFrame(frame);last=0
+    if(reduce.matches){t=0;travel=0;draw();return}
+    if(visible&&!paused&&!document.hidden)frame=requestAnimationFrame(tick)
+   }
+   button.onclick=()=>{
+    paused=!paused
+    button.classList.toggle('paused',paused)
+    button.title=paused?'나비 움직임 재생':'나비 움직임 멈추기'
+    button.setAttribute('aria-label',button.title);update()
+   }
+   size();update()
+   const layout=new ResizeObserver(size);layout.observe(field);phrases.forEach(el=>layout.observe(el))
+   new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;update()}).observe(field)
+   reduce.addEventListener('change',update)
+   document.addEventListener('visibilitychange',update)
+  })();
 }
 render();renderBag();
 }
