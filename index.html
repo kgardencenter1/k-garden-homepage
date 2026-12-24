@@ -403,13 +403,14 @@ dialog.sheet[open]{animation:up .32s ease}
 .fcard .ey,.wcard .ey{margin:0 0 4px}
 .fcard b,.wcard b{display:block;font-size:16px;font-weight:600;line-height:1.35}
 .fcard span,.wcard span{display:block;margin-top:5px;font-size:15px;color:var(--mute);line-height:1.5}
-.fnote{margin:0;background:var(--card);border-radius:18px;box-shadow:var(--sh);padding:26px 24px;display:flex;flex-direction:column;justify-content:center;gap:8px}
+.fnote{grid-column:span 2;margin:0;background:var(--card);border-radius:18px;box-shadow:var(--sh);padding:26px 24px;display:flex;flex-direction:column;justify-content:center;gap:8px}
+.nw{white-space:nowrap}
 .fnote b{font-size:clamp(20px,2vw,24px);font-weight:700;line-height:1.3}
 .fnote span{font-size:15px;color:var(--mute);line-height:1.55}
 .workhead{font-size:clamp(20px,2.2vw,26px);font-weight:700;margin-top:44px;line-height:1.25}
 .workhead span{color:var(--mute)}
 .workgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px}
-@media(max-width:900px){.fgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.workgrid{grid-template-columns:minmax(0,1fr);gap:12px}.wcard img{height:240px}}
+@media(max-width:900px){.fgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.fnote{grid-column:1/-1}.workgrid{grid-template-columns:minmax(0,1fr);gap:12px}.wcard img{height:240px}}
 @media(max-width:560px){.fgrid{grid-template-columns:minmax(0,1fr)}}
 
 /* 오시는 길 전경 2장 · 반려동물 안내 */
@@ -827,7 +828,7 @@ dialog.lb::backdrop{background:rgba(0,0,0,.78)}
 <li><span class="n">③</span> 납품·시공·배치</li>
 <li><span class="n">④</span> 정기·사후 관리</li>
 </ol>
-<p class="b2bnote">상담 · 견적 문의: <a href="tel:0632757777">063-275-7777</a> / <a href="mailto:k-gardening@naver.com">k-gardening@naver.com</a> (월~토 08:30~17:30 · 일요일(주일) 휴무)</p>
+<p class="b2bnote">상담 · 견적 문의: <a href="tel:0632757777">063-275-7777</a> / <a class="nw" href="mailto:k-gardening@naver.com">k-gardening@naver.com</a> (월~토 08:30~17:30 · 일요일(주일) 휴무)</p>
 </div>
 <div class="b2bguide" aria-labelledby="h-b2bguide">
 <h3 id="h-b2bguide">기업·공공기관 담당자 가이드</h3>
@@ -886,7 +887,6 @@ dialog.lb::backdrop{background:rgba(0,0,0,.78)}
 <div class="fgrid">
 <figure class="fcard"><img src="images/farm_container_1.jpg" alt="컨테이너(에어포트)에 칼각으로 정렬해 키운 1만 평 재배 농장의 써니스마라그와 블루에로우 단지" width="1400" height="654" loading="lazy"><figcaption><p class="ey">1만 평 생산농장 · 컨테이너 재배</p><b>써니스마라그 · 블루에로우 대량 재배</b><span>에어포트 칼각 정렬로 뿌리 활착 우수</span></figcaption></figure>
 <figure class="fcard"><img src="images/farm_container_2.jpg" alt="컨테이너(에어포트) 재배 단지에서 사계절 포트로 키우는 골든스마라그와 에메랄드그린" width="1400" height="654" loading="lazy"><figcaption><p class="ey">1만 평 생산농장 · 컨테이너 재배</p><b>골든스마라그 · 에메랄드그린</b><span>사계절 안정적 출하 가능한 포트 생산</span></figcaption></figure>
-<figure class="fcard"><img src="images/farm_container_3.jpg" alt="비닐하우스 옆 컨테이너(에어포트) 재배 단지에 가득한 써니스마라그 대규모 생산 단지" width="1400" height="654" loading="lazy"><figcaption><p class="ey">1만 평 생산농장 · 대량 생산</p><b>써니스마라그 대규모 단지</b><span>공공기관·대량 납품 물량 직접 생산</span></figcaption></figure>
 <figure class="fcard"><img src="images/farm_greenhouse_1.jpg" alt="온실에서 겨울을 나는 침엽수 포트묘가 줄지어 놓인 K가든센터 생산농장" width="1400" height="654" loading="lazy"><figcaption><p class="ey">온실 · 겨울 포트묘</p><b>온실에서 기르는 겨울 침엽수</b><span>겨울에도 온실에서 침엽수 포트묘를 키웁니다.</span></figcaption></figure>
 <figure class="fcard"><img src="images/farm_greenhouse_2.jpg" alt="온실 벤치에 육묘와 침엽수 포트가 줄지어 놓인 생산농장" width="1400" height="654" loading="lazy"><figcaption><p class="ey">온실 · 육묘</p><b>육묘부터 포트 생산까지</b><span>어린 묘목을 옮겨 심고 키워 포트로 출하합니다.</span></figcaption></figure>
 <figure class="fcard"><img src="images/farm_indoor_greenhouse.jpg" alt="온실 선반에서 자라는 디펜바키아 실내식물 포트" width="1050" height="1400" loading="lazy" style="object-position:50% 62%"><figcaption><p class="ey">온실 · 실내식물</p><b>실내식물 재배 · 관리</b><span>사무실·상업공간용 포트를 온실에서 직접 기릅니다.</span></figcaption></figure>
@@ -991,7 +991,7 @@ dialog.lb::backdrop{background:rgba(0,0,0,.78)}
 <p class="ctmsg">고객님 정보를 홈페이지에 저장하지 않으며, 전화 또는 이메일로 직접 확인해 드립니다.</p>
 <div class="ctbtns">
 <a class="btn pri" href="tel:0632757777">📞 전화 상담 063-275-7777</a>
-<a class="btn call" href="mailto:k-gardening@naver.com?subject=%5BK%EA%B0%80%EB%93%A0%EC%84%BC%ED%84%B0%5D%20%EB%AC%B8%EC%9D%98">✉️ 이메일 보내기 k-gardening@naver.com</a>
+<a class="btn call" style="flex-wrap:wrap" href="mailto:k-gardening@naver.com?subject=%5BK%EA%B0%80%EB%93%A0%EC%84%BC%ED%84%B0%5D%20%EB%AC%B8%EC%9D%98">✉️ 이메일 보내기 <span class="nw">k-gardening@naver.com</span></a>
 </div>
 <ul class="ctinfo">
 <li>월~토 08:30~17:30 · 일요일(주일) 휴무</li>
@@ -1005,7 +1005,7 @@ dialog.lb::backdrop{background:rgba(0,0,0,.78)}
 </div>
 </div>
 <aside class="side">
-<div class="tile"><h3>바로 상담하기</h3><a class="btn pri" href="tel:0632757777" style="width:100%">전화 063-275-7777</a><p style="margin:14px 0 0;font-size:15px;color:var(--mute)">이메일 <a href="mailto:k-gardening@naver.com">k-gardening@naver.com</a><br>월~토 08:30~17:30 · 일요일 휴무</p>
+<div class="tile"><h3>바로 상담하기</h3><a class="btn pri" href="tel:0632757777" style="width:100%">전화 063-275-7777</a><p style="margin:14px 0 0;font-size:15px;color:var(--mute)">이메일 <a class="nw" href="mailto:k-gardening@naver.com">k-gardening@naver.com</a><br>월~토 08:30~17:30 · 일요일 휴무</p>
 <p style="margin:8px 0 0;font-size:15px;color:var(--mute)">현장 사진은 전화 연결 후 문자로 보내시거나 이메일에 첨부해 주세요.</p></div>
 <div class="tile"><h3>상담 진행 순서</h3><ol><li>전화·이메일 문의 · 사진 확인</li><li>전화 상담 · 필요 시 현장 방문</li><li>수종 제안 · 견적서 전달</li><li>시공 · 납품 · 사후 관리</li></ol></div>
 </aside>
@@ -1022,7 +1022,7 @@ dialog.lb::backdrop{background:rgba(0,0,0,.78)}
 <div><p>고객지원</p><a href="#contact">견적 문의</a><a href="#faq">자주 묻는 질문</a><a href="#location">오시는 길</a><a href="tel:0632757777">063-275-7777</a></div>
 <div><p>K가든센터</p><a href="#about" data-open-co>센터 소개</a><a href="https://blog.naver.com/k-gardening" target="_blank" rel="noopener">네이버 블로그</a><a href="https://www.youtube.com/@K%EA%B0%80%EB%93%A0%EC%84%BC%ED%84%B0" target="_blank" rel="noopener">유튜브</a><a href="https://www.instagram.com/k_gardencenter/" target="_blank" rel="noopener">인스타그램</a></div>
 </div>
-<div class="fbot"><span>© 2026 조경수백화점 K가든센터 (K GARDENCENTER) · 대표 배재철</span><span>전북특별자치도 전주시 덕진구 정여립로 986 · k-gardening@naver.com</span></div>
+<div class="fbot"><span>© 2026 조경수백화점 K가든센터 (K GARDENCENTER) · 대표 배재철</span><span>전북특별자치도 전주시 덕진구 정여립로 986 · <span class="nw">k-gardening@naver.com</span></span></div>
 </div></footer>
 
 <!-- 수목 상세 시트 -->
