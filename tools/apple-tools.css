@@ -134,7 +134,7 @@ footer a{color:var(--ink-2)}
   header>div{flex-wrap:wrap;padding:8px 14px 4px;row-gap:6px;min-height:0;gap:8px}
   .brand{font-size:17px;margin-right:auto}
   .brand img{width:24px;height:24px}
-  .at-cta{padding:8px 13px;font-size:12.5px;min-height:40px;display:inline-flex;align-items:center}
+  .at-cta{padding:8px 13px;font-size:12.5px;min-height:44px;display:inline-flex;align-items:center}
   header nav{order:3;flex:1 0 100%;justify-content:flex-start;gap:4px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:0 0 4px}
   header nav::-webkit-scrollbar{display:none}
   header nav a{padding:9px 12px;font-size:13.5px;min-height:44px}
