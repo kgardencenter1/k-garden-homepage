@@ -212,10 +212,10 @@ body.flyopen .scrim{opacity:1;pointer-events:auto}
 .cd.tx .more{margin:20px 28px 0;font-size:15px}
 
 /* ===== 규모 · 결제 · 방문 편의 스트립 ===== */
-.facts{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:0;padding:0}
+.facts{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:1fr;gap:14px;margin:0;padding:0}
 .facts li{background:var(--card);border-radius:16px;box-shadow:var(--sh);padding:22px 24px;display:flex;flex-direction:column;gap:6px}
 .facts b{font-size:clamp(22px,2.4vw,30px);font-weight:700;letter-spacing:-.03em;line-height:1.15}
-.facts span{font-size:15px;color:var(--mute);line-height:1.45}
+.facts span{font-size:15px;color:var(--mute);line-height:1.45;word-break:keep-all}
 @media(max-width:760px){.facts{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.facts li{padding:16px 14px}.facts b{font-size:18px}}
 
 /* ===== 사계절 볼거리 ===== */
@@ -661,10 +661,10 @@ dialog.lb::backdrop{background:rgba(0,0,0,.78)}
 </div>
 <div class="wrap">
 <ul class="facts" aria-label="K가든센터 규모·결제·방문 편의">
-<li><b>약 1,500평</b><span>매장 전시장</span></li>
-<li><b>1만 평</b><span>직접 재배 생산농장 운영</span></li>
+<li><b>약 1,500평</b><span>식물판매 야외 전시장 · 4계절 상시 운영</span></li>
+<li><b>1만 평</b><span>본사 농장 직접 생산 · 유통</span></li>
 <li><b>전 결제 가능</b><span>카드 · 지역상품권 · 모바일 · 현금</span></li>
-<li><b>쾌적한 방문</b><span>반려동물 동반 · 휴게공간 · 우산/양산</span></li>
+<li><b>쾌적한 쇼핑공간</b><span>휴게·상담실 · 커피·음료 무료 제공</span></li>
 </ul>
 </div>
 </section>
