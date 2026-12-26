@@ -75,7 +75,7 @@
 </style>
 </head>
 <body data-tool="farm">
-<header><div><a class="brand" href="../../index.html"><img src="../../images/logo_icon.png" alt="K가든센터 로고">K가든센터</a><nav aria-label="정원 도구"><a href="../hedge/">울타리 계산</a><a href="../farm/" aria-current="page">농장 계산</a><a href="../bed/">화단 설계</a><a href="../match/">맞춤 추천</a></nav><a class="at-cta" href="../../index.html#contact">사진 상담</a></div></header>
+<header><div><a class="brand" href="../../index.html"><img src="../../images/logo_icon.png" alt="K가든센터 로고">K가든센터</a><nav aria-label="정원 도구"><a href="../hedge/">울타리 계산</a><a href="../farm/" aria-current="page">농장 계산</a><a href="../bed/">화단 배치</a><a href="../match/">맞춤 추천</a></nav><a class="at-cta" href="../../index.html#contact">사진 상담</a></div></header>
 <main>
 <nav class="bc" aria-label="위치 경로"><a href="../../index.html">홈</a><span aria-hidden="true">›</span><a href="../../index.html#tools">정원 도구</a><span aria-hidden="true">›</span><span aria-current="page">농장 나무 심기 계산</span></nav>
 <div id="app"><section class="hero"><p class="ey">정원 도구 04</p><h1>농장에 나무 몇 주 심을까요?</h1><p class="lede">평수와 관리 통로 비율, 줄·포기 간격, 여유분을 넣으면 필요한 주수와 예상 금액을 계산합니다. 전화 문의 063-275-7777.</p></section></div>
@@ -174,7 +174,7 @@ function farm(){
   let cmp='<div class="box"><h2 class="card-t">100평 기준 간격별 비교</h2><p class="muted">100평(330㎡) 기준 · 통로 '+path+'% · 여유분 '+buf+'% 적용</p><div class="tblwrap"><table class="cmp"><thead><tr><th>구분</th><th>줄×포기</th><th>기본</th><th>권장</th></tr></thead><tbody>'+trs+'</tbody></table></div><small class="muted">행을 누르면 그 간격으로 바뀝니다.</small></div>';
   $('result').innerHTML=big+detail+cmp;
   const summary='[K가든센터 농장 나무 심기 수량 계산]\n· 전체 면적: '+aTxt+'\n· 관리 통로: '+path+'% 제외 → 유효 면적 '+f1(r.eff)+'㎡\n· 간격: 줄 '+mtxt(rowM)+' × 포기 '+mtxt(plantM)+' (한 주당 '+f1(r.cell)+'㎡)\n· 기본 필요 주수: '+fmt(r.base)+'주\n· 여유분 '+buf+'% 포함 권장: '+fmt(r.rec)+'주'+(price>0?'\n· 예상 합계: '+fmt(price*r.rec)+'원 (권장 '+fmt(r.rec)+'주 × '+fmt(price)+'원, 운반·식재비 별도)':'')+'\n· 참고: '+NOTICE+'\n· 문의: 063-275-7777 K가든센터';
-  $('actions').innerHTML='<div class="line"><button id="text" class="pri">계산 결과 복사하기</button><button id="print">인쇄·PDF</button><a class="btn" href="tel:0632757777">전화 문의 063-275-7777</a><a class="btn" href="../hedge/">울타리 계산</a><a class="btn" href="../bed/">화단 설계</a><a class="btn" href="../match/">맞춤 추천</a><a class="btn" href="../../index.html">홈으로</a></div><small>계산 결과는 이 기기 안에서만 처리되며 서버에 저장되지 않습니다. 복사한 내용을 카카오톡·문자로 보내 상담에 이용해 보세요.</small>';
+  $('actions').innerHTML='<div class="line"><button id="text" class="pri">계산 결과 복사하기</button><button id="print">인쇄·PDF</button><a class="btn" href="tel:0632757777">전화 문의 063-275-7777</a><a class="btn" href="../hedge/">울타리 계산</a><a class="btn" href="../bed/">화단 배치</a><a class="btn" href="../match/">맞춤 추천</a><a class="btn" href="../../index.html">홈으로</a></div><small>계산 결과는 이 기기 안에서만 처리되며 서버에 저장되지 않습니다. 복사한 내용을 카카오톡·문자로 보내 상담에 이용해 보세요.</small>';
   $('text').onclick=()=>copy(summary);
   $('print').onclick=()=>print();
  }

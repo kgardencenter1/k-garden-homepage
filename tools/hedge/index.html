@@ -28,7 +28,7 @@
 </style>
 </head>
 <body data-tool="hedge">
-<header><div><a class="brand" href="../../index.html"><img src="../../images/logo_icon.png" alt="K가든센터 로고">K가든센터</a><nav aria-label="정원 도구"><a href="../hedge/" aria-current="page">울타리 계산</a><a href="../farm/">농장 계산</a><a href="../bed/">화단 설계</a><a href="../match/">맞춤 추천</a></nav><a class="at-cta" href="../../index.html#contact">사진 상담</a></div></header>
+<header><div><a class="brand" href="../../index.html"><img src="../../images/logo_icon.png" alt="K가든센터 로고">K가든센터</a><nav aria-label="정원 도구"><a href="../hedge/" aria-current="page">울타리 계산</a><a href="../farm/">농장 계산</a><a href="../bed/">화단 배치</a><a href="../match/">맞춤 추천</a></nav><a class="at-cta" href="../../index.html#contact">사진 상담</a></div></header>
 <main>
 <nav class="bc" aria-label="위치 경로"><a href="../../index.html">홈</a><span aria-hidden="true">›</span><a href="../../index.html#tools">정원 도구</a><span aria-hidden="true">›</span><span aria-current="page">울타리 수량 계산</span></nav>
 <div id="app"><section class="hero"><p class="ey">정원 도구 01</p><h1>울타리에 몇 주가 필요할까요?</h1><p class="lede">울타리 길이와 최대 중심 간격을 입력하면 필요한 울타리 나무 수량을 계산합니다. 전화 문의 063-275-7777.</p></section></div>
@@ -36,7 +36,7 @@
 <footer><b>전주 K가든센터</b>　<a href="tel:0632757777">063-275-7777</a><br>전북특별자치도 전주시 덕진구 정여립로 986 (만성동) · 월~토 08:30~17:30 (일요일 휴무)</footer>
 </main>
 <div role="status" id="msg"></div>
-<script src="../list.js?v=53"></script>
+<script src="../list.js?v=58"></script>
 <script src="../topview.js?v=53"></script>
 <script type="module">
 /* K가든센터 정원 도구 3종 (v45) — 100% 브라우저(정적)에서 동작. 서버 호출·저장 없음. */
@@ -122,7 +122,7 @@ function bed(){
  const plant=id=>plants.find(p=>p.id===id)||plants[0],byName=n=>plants.find(p=>p.name===n)?.id||plants[0].id;
  if(!data.length)data=[[byName('써니스마라그'),4,70,2],[byName('매자나무'),5,55,1],[byName('수크령 리틀버니'),7,38,0]];
  let compare=null,floor='grass',tvSeq=0,zoom='base',fsOpen=false;
- app.innerHTML='<section class="hero"><p class="ey">정원 도구 02</p><h1>우리 집 화단 배치도</h1><p class="lede">위에서 본 평면도입니다. 원은 입력한 예상 폭을 나타냅니다. 처음 보이는 폭은 설계 예시입니다.</p></section><div id="plan"></div><div class="bed-lower"><div id="fields" class="box"><h2 class="card-t">화단 크기와 식물</h2><div class="pair">'+num('w','가로 (m)',v.w??5,.5,50,.1)+num('h','깊이 (m)',v.h??2.4,.5,30,.1)+'</div><div id="rows"></div><button type="button" id="plus">＋ 식물 추가</button></div><div id="side" class="stack"></div></div><div id="actions"></div>';
+ app.innerHTML='<section class="hero"><p class="ey">정원 도구 02</p><h1>우리 집 화단 배치도</h1><p class="lede">위에서 본 평면도입니다. 원은 입력한 예상 폭을 나타냅니다. 처음 보이는 폭은 기본 예시입니다.</p></section><div id="plan"></div><div class="bed-lower"><div id="fields" class="box"><h2 class="card-t">화단 크기와 식물</h2><div class="pair">'+num('w','가로 (m)',v.w??5,.5,50,.1)+num('h','깊이 (m)',v.h??2.4,.5,30,.1)+'</div><div id="rows"></div><button type="button" id="plus">＋ 식물 추가</button></div><div id="side" class="stack"></div></div><div id="actions"></div>';
  const sides=['앞','중간','뒤'],colors=['#1b4d32','#c0567a','#6f8f3a','#8b6bb1','#c27c2e','#2b8c9e','#5b6fc9','#8a6b3e','#3f6fa8','#b25a86'];
  function rows(){
   $('rows').innerHTML=data.map(([id,n,w,z],i)=>'<div class="row"><label>식물 '+(i+1)+'<select>'+plants.map(p=>'<option value="'+p.id+'" '+(id===p.id?'selected':'')+'>'+e(p.name)+'</option>').join('')+'</select></label>'+num('n'+i,'수량',n,1,50)+num('d'+i,'폭(cm)',w,5,800)+pick('z'+i,'위치',sides,sides[z])+'<button type="button" class="del" aria-label="식물 삭제" data-i="'+i+'">−</button></div>').join('');

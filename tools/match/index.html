@@ -112,7 +112,7 @@
 </style>
 </head>
 <body data-tool="match">
-<header><div><a class="brand" href="../../index.html"><img src="../../images/logo_icon.png" alt="K가든센터 로고">K가든센터</a><nav aria-label="정원 도구"><a href="../hedge/">울타리 계산</a><a href="../farm/">농장 계산</a><a href="../bed/">화단 설계</a><a href="../match/" aria-current="page">맞춤 추천</a></nav><a class="at-cta" href="../../index.html#contact">사진 상담</a></div></header>
+<header><div><a class="brand" href="../../index.html"><img src="../../images/logo_icon.png" alt="K가든센터 로고">K가든센터</a><nav aria-label="정원 도구"><a href="../hedge/">울타리 계산</a><a href="../farm/">농장 계산</a><a href="../bed/">화단 배치</a><a href="../match/" aria-current="page">맞춤 추천</a></nav><a class="at-cta" href="../../index.html#contact">사진 상담</a></div></header>
 <main>
 <nav class="bc" aria-label="위치 경로"><a href="../../index.html">홈</a><span aria-hidden="true">›</span><a href="../../index.html#tools">정원 도구</a><span aria-hidden="true">›</span><span aria-current="page">맞춤 식물 추천</span></nav>
 <div id="app"><section class="hero"><p class="ey">정원 도구 03 · 스마트 추천</p><h1>어떤 자리에, 어떤 식물을 찾으세요?</h1><p class="lede">원하는 모습을 문장으로 적으면 보유한 262종의 10가지 속성으로 어울리는 식물을 찾고, 원예 질문에도 답해 드립니다. 전화 문의 063-275-7777.</p></section></div>
@@ -120,7 +120,7 @@
 <footer><b>전주 K가든센터</b>　<a href="tel:0632757777">063-275-7777</a><br>전북특별자치도 전주시 덕진구 정여립로 986 (만성동) · 월~토 08:30~17:30 (일요일 휴무)</footer>
 </main>
 <div role="status" id="msg"></div>
-<script src="../list.js?v=53"></script>
+<script src="../list.js?v=58"></script>
 <script type="module">
 /* K가든센터 정원 도구 3종 (v45) — 100% 브라우저(정적)에서 동작. 서버 호출·저장 없음. */
 const $=id=>document.getElementById(id),app=$('app'),TOOL=document.body.dataset.tool;
@@ -136,7 +136,7 @@ const SLUG={"블루아이스":"blue-ice","블루에로우":"blue-arrow","에메�
 /* ===== v47 10속성 스마트 식물 추천 엔진 (순수 로직 · DOM 없음) ===== */
 /*ENGINE_START*/
 const V47={
-  purpose:['울타리·차폐','포인트','화단·경계','그늘','열매·유실수','꽃 감상','실내·플랜테리어','지피'],
+  purpose:['울타리·차폐','포인트','화단·경계','그늘','열매·유실수','꽃 감상','실내·화분','지피'],
   sun:['양지','반음지','깊은 그늘'],
   season:['상록','봄꽃','여름꽃','가을꽃·단풍','그라스·겨울수형'],
   appeal:['향기','열매','나비·새 유인','단풍','공기정화']
@@ -246,7 +246,7 @@ function parseIntent(t,plants){
   if(/(화단|경계|앞줄|가장자리|테두리|배경)/.test(t)) add('purpose','화단·경계');
   if(/(열매|따먹|따서\s*먹|과일|수확|먹을\s*수|실과|오디|베리|블루베리)/.test(t)){add('purpose','열매·유실수');add('appeal','열매')}
   if(/(꽃|개화|만개|피는)/.test(t)) add('purpose','꽃 감상');
-  if(/(실내|거실|베란다|플랜테리어|인테리어|사무실|옥상|테라스)/.test(t)) add('purpose','실내·플랜테리어');
+  if(/(실내|거실|베란다|인테리어|사무실|옥상|테라스)/.test(t)) add('purpose','실내·화분');
   if(/(지피|땅을\s*덮|땅덮|경사면)/.test(t)) add('purpose','지피');
   /* 햇빛 */
   if(/(그늘|음지|나무\s*밑|북쪽|햇빛이\s*(안|적)|햇볕이\s*(안|적))/.test(t)){
@@ -265,7 +265,7 @@ function parseIntent(t,plants){
   else if(/(넓은|큰\s*마당|교목|큰\s*나무|키가\s*큰|대형|큰\s*정원)/.test(t)) add('size','large');
   else if(/(중간\s*크기|보통\s*크기|적당한\s*크기)/.test(t)) add('size','medium');
   /* 화분 / 노지 */
-  const potTrue=/(화분|베란다|테라스|실내|입구|옥상|플랜테리어|분재|컨테이너|포트)/.test(t);
+  const potTrue=/(화분|베란다|테라스|실내|입구|옥상|분재|컨테이너|포트)/.test(t);
   const potFalse=/(노지|땅에|마당에\s*심|정원에\s*심|화단에\s*심)/.test(t);
   if(potTrue) add('pot','true'); else if(potFalse) add('pot','false');
   /* 관리 난이도 */
@@ -336,7 +336,7 @@ function reasonLine(p,c,used){
   if(u.purpose.includes('그늘')&&p.purpose.includes('그늘')) add('그늘 자리 적합');
   if(u.purpose.includes('꽃 감상')&&p.purpose.includes('꽃 감상')) add('꽃 감상');
   if(u.purpose.includes('열매·유실수')&&p.purpose.includes('열매·유실수')) add('열매 수확');
-  if(u.purpose.includes('실내·플랜테리어')&&p.purpose.includes('실내·플랜테리어')) add('실내·베란다 배치');
+  if(u.purpose.includes('실내·화분')&&p.purpose.includes('실내·화분')) add('실내·베란다 배치');
   if(u.purpose.includes('지피')&&p.purpose.includes('지피')) add('지피·경사면 피복');
   if(u.season.includes('상록')&&p.season.includes('상록')) add('사계절 초록');
   if(u.season.includes('봄꽃')&&p.season.includes('봄꽃')) add('봄꽃');
@@ -444,7 +444,7 @@ function resultCardHTML(p,c,used,addLink){
   if(slug) btns+='<a class="btn pri" href="../../plants/'+slug+'/">자세히 보기</a>';
   btns+='<button type="button" data-copy="'+e(p.name)+'">메모 복사</button>';
   if(addLink==='hedge') btns+='<a class="btn" href="../hedge/">울타리 계산기</a>';
-  if(addLink==='bed') btns+='<a class="btn" href="../bed/">화단 설계</a>';
+  if(addLink==='bed') btns+='<a class="btn" href="../bed/">화단 배치</a>';
   return '<article class="tile pcard"><div class="pimg">'+plantPhoto(p)+'</div><div class="pbody">'+
     '<small class="pcat">'+e(p.cat)+(p.group?' · '+e(p.group):'')+' · '+e(p.stock)+'</small>'+
     '<h3>'+e(p.name)+'</h3>'+
@@ -541,7 +541,7 @@ function match(){
       }
     }
     /* 하단 행동 버튼 */
-    $('actions').innerHTML='<h2>결과를 가지고 상담하세요</h2><div class="line"><button type="button" class="pri" id="copyAll">추천 결과 복사하기</button><a class="btn" href="tel:0632757777">전화 상담 063-275-7777</a><a class="btn" href="../hedge/">울타리 계산</a><a class="btn" href="../bed/">화단 설계</a><a class="btn" href="../../">홈으로</a></div><p class="pnote">추천 결과 복사에는 선택한 조건과 식물 이름만 담으며, 이름·전화번호 같은 개인정보는 수집·저장하지 않습니다. 규격·재고·가격은 매장/전화 063-275-7777로 문의해 주세요.</p>';
+    $('actions').innerHTML='<h2>결과를 가지고 상담하세요</h2><div class="line"><button type="button" class="pri" id="copyAll">추천 결과 복사하기</button><a class="btn" href="tel:0632757777">전화 상담 063-275-7777</a><a class="btn" href="../hedge/">울타리 계산</a><a class="btn" href="../bed/">화단 배치</a><a class="btn" href="../../">홈으로</a></div><p class="pnote">추천 결과 복사에는 선택한 조건과 식물 이름만 담으며, 이름·전화번호 같은 개인정보는 수집·저장하지 않습니다. 규격·재고·가격은 매장/전화 063-275-7777로 문의해 주세요.</p>';
     $('copyAll').onclick=()=>{ if(!lastRows.length){msg('먼저 조건을 골라 추천을 받아 주세요.');return} copy(buildCopyText(st,lastRows)); };
   }
   function runText(text){
@@ -608,7 +608,7 @@ function bed(){
  const plant=id=>plants.find(p=>p.id===id)||plants[0],byName=n=>plants.find(p=>p.name===n)?.id||plants[0].id;
  if(!data.length)data=[[byName('써니스마라그'),4,70,2],[byName('매자나무'),5,55,1],[byName('수크령 리틀버니'),7,38,0]];
  let compare=null,floor='grass',tvSeq=0,zoom='base',fsOpen=false;
- app.innerHTML='<section class="hero"><p class="ey">정원 도구 02</p><h1>우리 집 화단 배치도</h1><p class="lede">위에서 본 평면도입니다. 원은 입력한 예상 폭을 나타냅니다. 처음 보이는 폭은 설계 예시입니다.</p></section><div id="plan"></div><div class="bed-lower"><div id="fields" class="box"><h2 class="card-t">화단 크기와 식물</h2><div class="pair">'+num('w','가로 (m)',v.w??5,.5,50,.1)+num('h','깊이 (m)',v.h??2.4,.5,30,.1)+'</div><div id="rows"></div><button type="button" id="plus">＋ 식물 추가</button></div><div id="side" class="stack"></div></div><div id="actions"></div>';
+ app.innerHTML='<section class="hero"><p class="ey">정원 도구 02</p><h1>우리 집 화단 배치도</h1><p class="lede">위에서 본 평면도입니다. 원은 입력한 예상 폭을 나타냅니다. 처음 보이는 폭은 기본 예시입니다.</p></section><div id="plan"></div><div class="bed-lower"><div id="fields" class="box"><h2 class="card-t">화단 크기와 식물</h2><div class="pair">'+num('w','가로 (m)',v.w??5,.5,50,.1)+num('h','깊이 (m)',v.h??2.4,.5,30,.1)+'</div><div id="rows"></div><button type="button" id="plus">＋ 식물 추가</button></div><div id="side" class="stack"></div></div><div id="actions"></div>';
  const sides=['앞','중간','뒤'],colors=['#1b4d32','#c0567a','#6f8f3a','#8b6bb1','#c27c2e','#2b8c9e','#5b6fc9','#8a6b3e','#3f6fa8','#b25a86'];
  function rows(){
   $('rows').innerHTML=data.map(([id,n,w,z],i)=>'<div class="row"><label>식물 '+(i+1)+'<select>'+plants.map(p=>'<option value="'+p.id+'" '+(id===p.id?'selected':'')+'>'+e(p.name)+'</option>').join('')+'</select></label>'+num('n'+i,'수량',n,1,50)+num('d'+i,'폭(cm)',w,5,800)+pick('z'+i,'위치',sides,sides[z])+'<button type="button" class="del" aria-label="식물 삭제" data-i="'+i+'">−</button></div>').join('');
