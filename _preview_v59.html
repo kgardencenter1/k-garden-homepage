@@ -23,6 +23,7 @@
       var d = fr.contentDocument;
       if(!d) return;
       d.documentElement.style.scrollBehavior = 'auto';
+      d.documentElement.style.scrollbarWidth = 'none';
       var el = sel ? d.querySelector(sel) : null;
       var top = el ? el.getBoundingClientRect().top + fr.contentWindow.scrollY : 0;
       fr.contentWindow.scrollTo(0, top + parseFloat(y));
