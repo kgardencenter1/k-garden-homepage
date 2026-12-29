@@ -225,12 +225,28 @@ body.flyopen .scrim{opacity:1;pointer-events:auto}
 .sgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:22px}
 .scard{position:relative;margin:0;border-radius:18px;overflow:hidden;background:#1d1d1f;box-shadow:var(--sh);aspect-ratio:4/3}
 .scard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.scard::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.72),rgba(0,0,0,.1) 48%,rgba(0,0,0,0) 68%)}
-.scard figcaption{position:absolute;left:0;right:0;bottom:0;z-index:1;padding:18px 20px;color:#fff}
+/* v64: 계절 카드 안 좌우 슬라이드(5장) */
+.strack{position:absolute;inset:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;-ms-overflow-style:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.strack::-webkit-scrollbar{display:none}
+.ss{position:relative;flex:0 0 100%;width:100%;height:100%;overflow:hidden;scroll-snap-align:start;scroll-snap-stop:always;user-select:none;-webkit-user-select:none}
+.ss img{-webkit-user-drag:none}
+.scard::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(to top,rgba(0,0,0,.72),rgba(0,0,0,.1) 48%,rgba(0,0,0,0) 68%)}
+.scard figcaption{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:18px 20px 34px;color:#fff;pointer-events:none}
 .scard .sm{margin:0 0 4px;font-size:14.5px;font-weight:500;color:rgba(255,255,255,.85)}
 .scard h3{font-size:clamp(18px,1.6vw,21px);font-weight:700;line-height:1.2}
+.sarr{position:absolute;top:40%;transform:translateY(-50%);z-index:4;width:44px;height:44px;padding:0 0 3px;border-radius:50%;border:1px solid rgba(255,255,255,.6);background:rgba(0,0,0,.6);color:#fff;font-size:27px;line-height:1;display:grid;place-items:center;cursor:pointer;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:background .2s,transform .2s}
+.sarr:hover{background:rgba(0,0,0,.82)}
+.sarr:active{transform:translateY(-50%) scale(.94)}
+.sarr:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.sarr.spv{left:10px}.sarr.snx{right:10px}
+.snum{position:absolute;top:10px;right:10px;z-index:4;padding:2px 9px 3px;border-radius:999px;background:rgba(0,0,0,.55);color:#fff;font-size:13.5px;font-weight:600;line-height:1.3;letter-spacing:.02em;font-variant-numeric:tabular-nums;pointer-events:none}
+.sdots{position:absolute;left:0;right:0;bottom:5px;z-index:4;display:flex;justify-content:center}
+.sdot{width:22px;height:22px;padding:0;border:0;background:none;display:grid;place-items:center;cursor:pointer}
+.sdot::before{content:"";width:7px;height:7px;border-radius:999px;background:rgba(255,255,255,.55);box-shadow:0 1px 2px rgba(0,0,0,.35);transition:width .2s,background .2s}
+.sdot.on::before{width:18px;background:#fff}
+.sdot:focus-visible{outline:3px solid #fff;outline-offset:-2px;border-radius:999px}
 .aboutnote{margin:16px 2px 0;font-size:15px;color:var(--mute)}
-@media(max-width:760px){.sgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.scard{aspect-ratio:1/1}.scard figcaption{padding:14px}.scard h3{font-size:17px}}
+@media(max-width:760px){.sgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.scard{aspect-ratio:1/1}.scard figcaption{padding:12px 14px 28px}.scard h3{font-size:17px}.sarr{top:32%;width:38px;height:38px;font-size:24px;padding:0 0 2px}.sarr::after{content:"";position:absolute;inset:-3px}.sarr.spv{left:6px}.sarr.snx{right:6px}.snum{top:8px;right:8px;font-size:12.5px;padding:1px 8px 2px}.sdots{bottom:3px}.sdot{width:20px;height:20px}}
 
 /* ===== 보유 수목 ===== */
 #trees{padding-bottom:var(--sec-pad)}
@@ -651,10 +667,58 @@ dialog.lb::backdrop{background:rgba(0,0,0,.78)}
 <div class="wrap top"><h2 class="hd" id="h-seasons">사계절 볼거리. <span>계절마다 다른 정원의 표정.</span></h2></div>
 <div class="wrap">
 <div class="sgrid">
-<figure class="scard"><img src="images/season_spring.jpg" alt="전주 만성동 K가든센터 4월 봄 전시장, 보라색 꽃이 핀 루피너스와 화목류, 상록 침엽수 포트묘" width="1400" height="1050" loading="lazy"><figcaption><p class="sm">봄 (3~5월)</p><h3>화목 · 유실수 · 분꽃나무</h3></figcaption></figure>
-<figure class="scard"><img src="images/season_summer_hydrangea.jpg" alt="비 오는 날 우산을 쓴 채 정원수국을 살펴보는 K가든센터 여름 매장, 진분홍·연분홍·보라 수국이 만개한 모습" width="1400" height="654" loading="lazy"><figcaption><p class="sm">여름 (6~8월)</p><h3>수국 · 목수국 · 배롱나무</h3></figcaption></figure>
-<figure class="scard"><img src="images/p_grass.jpg" alt="가을 햇살에 붉게 물든 그라스와 억새 화분이 진열된 K가든센터 매장" width="654" height="1400" loading="lazy" style="object-position:center 60%"><figcaption><p class="sm">가을 (9~11월)</p><h3>그라스 · 억새 · 단풍</h3></figcaption></figure>
-<figure class="scard"><img src="images/farm_winter_smile.jpg" alt="눈이 쌓인 겨울날 전시장에서 빗자루를 들고 웃는 K가든센터 식구와 눈 덮인 상록 침엽수" width="1400" height="654" loading="lazy"><figcaption><p class="sm">겨울 (12~2월)</p><h3>상록 침엽수 · 블루아이스</h3></figcaption></figure>
+<figure class="scard" data-ss>
+<div class="strack" tabindex="0" role="group" aria-roledescription="carousel" aria-label="봄 사진 5장, 좌우로 넘겨 보세요">
+<div class="ss"><img src="images/season_spring.jpg" alt="전주 만성동 K가든센터 4월 봄 전시장, 보라색 꽃이 핀 루피너스와 화목류, 상록 침엽수 포트묘" width="1400" height="1050" loading="lazy"></div>
+<div class="ss"><img src="images/season_spring_1.jpg" alt="봄 햇살 아래 분홍빛 꽃잔디가 꽃물결을 이룬 K가든센터 화단, 너머로 초화류 묘판과 산 능선" width="1280" height="960" loading="lazy"></div>
+<div class="ss"><img src="images/season_spring_2.jpg" alt="비 내린 봄날 분홍 겹꽃 수양홍도화와 노란 황금스마라그, 상록 침엽수가 어우러진 K가든센터 전시장" width="1280" height="960" loading="lazy"></div>
+<div class="ss"><img src="images/season_spring_3.jpg" alt="파란 하늘 아래 보라빛 등나무가 만개한 K가든센터 봄 전시장, 노란 잎 관목과 어우러진 모습" width="960" height="1280" loading="lazy" style="object-position:center 40%"></div>
+<div class="ss"><img src="images/season_spring_4.jpg" alt="비닐하우스 앞에 나란히 선 분홍 서부해당화 꽃나무들, K가든센터 봄 농장" width="1280" height="960" loading="lazy"></div>
+</div>
+<button type="button" class="sarr spv" aria-label="봄 이전 사진">‹</button><button type="button" class="sarr snx" aria-label="봄 다음 사진">›</button>
+<span class="snum" aria-hidden="true">1 / 5</span>
+<div class="sdots" role="group" aria-label="봄 사진 선택"><button type="button" class="sdot on" aria-label="봄 1번째 사진" aria-current="true"></button><button type="button" class="sdot" aria-label="봄 2번째 사진"></button><button type="button" class="sdot" aria-label="봄 3번째 사진"></button><button type="button" class="sdot" aria-label="봄 4번째 사진"></button><button type="button" class="sdot" aria-label="봄 5번째 사진"></button></div>
+<figcaption><p class="sm">봄 (3~5월)</p><h3>화목 · 유실수 · 분꽃나무</h3></figcaption>
+</figure>
+<figure class="scard" data-ss>
+<div class="strack" tabindex="0" role="group" aria-roledescription="carousel" aria-label="여름 사진 5장, 좌우로 넘겨 보세요">
+<div class="ss"><img src="images/season_summer_hydrangea.jpg" alt="비 오는 날 우산을 쓴 채 정원수국을 살펴보는 K가든센터 여름 매장, 진분홍·연분홍·보라 수국이 만개한 모습" width="1400" height="654" loading="lazy"></div>
+<div class="ss"><img src="images/season_summer_1.jpg" alt="여름 아침 K가든센터 매장, 하얀 이삭이 풍성한 그라스와 목수국·침엽수 너머로 보이는 산" width="1280" height="960" loading="lazy"></div>
+<div class="ss"><img src="images/season_summer_2.jpg" alt="하얗게 핀 목수국과 에메랄드그린 줄이 나란히 늘어선 여름 K가든센터 매장" width="1280" height="598" loading="lazy"></div>
+<div class="ss"><img src="images/season_summer_3.jpg" alt="장마철 안개 낀 여름 K가든센터 전시장, 비에 젖은 초록 식물들" width="1280" height="598" loading="lazy"></div>
+<div class="ss"><img src="images/season_summer_4.jpg" alt="빗방울 맺힌 분홍 안개나무 깃이 환하게 핀 여름 K가든센터 정원수" width="960" height="1280" loading="lazy" style="object-position:center 45%"></div>
+</div>
+<button type="button" class="sarr spv" aria-label="여름 이전 사진">‹</button><button type="button" class="sarr snx" aria-label="여름 다음 사진">›</button>
+<span class="snum" aria-hidden="true">1 / 5</span>
+<div class="sdots" role="group" aria-label="여름 사진 선택"><button type="button" class="sdot on" aria-label="여름 1번째 사진" aria-current="true"></button><button type="button" class="sdot" aria-label="여름 2번째 사진"></button><button type="button" class="sdot" aria-label="여름 3번째 사진"></button><button type="button" class="sdot" aria-label="여름 4번째 사진"></button><button type="button" class="sdot" aria-label="여름 5번째 사진"></button></div>
+<figcaption><p class="sm">여름 (6~8월)</p><h3>수국 · 목수국 · 배롱나무</h3></figcaption>
+</figure>
+<figure class="scard" data-ss>
+<div class="strack" tabindex="0" role="group" aria-roledescription="carousel" aria-label="가을 사진 5장, 좌우로 넘겨 보세요">
+<div class="ss"><img src="images/p_grass.jpg" alt="가을 햇살에 붉게 물든 그라스와 억새 화분이 진열된 K가든센터 매장" width="654" height="1400" loading="lazy" style="object-position:center 60%"></div>
+<div class="ss"><img src="images/season_autumn_1.jpg" alt="붉게 물든 베르베리스와 황금빛 억새, 안개 낀 가을 산이 보이는 K가든센터 매장" width="598" height="1280" loading="lazy" style="object-position:center 95%"></div>
+<div class="ss"><img src="images/season_autumn_2.jpg" alt="비 내리는 가을날 붉게 물든 단풍나무 묘목 줄과 화분들" width="1280" height="598" loading="lazy"></div>
+<div class="ss"><img src="images/season_autumn_3.jpg" alt="주황빛 빨간 열매가 가득 달린 가을 열매나무" width="598" height="1280" loading="lazy" style="object-position:center 40%"></div>
+<div class="ss"><img src="images/season_autumn_4.jpg" alt="가을 햇살 아래 주황빛 금목서 꽃이 핀 K가든센터 전시장" width="598" height="1280" loading="lazy" style="object-position:center 45%"></div>
+</div>
+<button type="button" class="sarr spv" aria-label="가을 이전 사진">‹</button><button type="button" class="sarr snx" aria-label="가을 다음 사진">›</button>
+<span class="snum" aria-hidden="true">1 / 5</span>
+<div class="sdots" role="group" aria-label="가을 사진 선택"><button type="button" class="sdot on" aria-label="가을 1번째 사진" aria-current="true"></button><button type="button" class="sdot" aria-label="가을 2번째 사진"></button><button type="button" class="sdot" aria-label="가을 3번째 사진"></button><button type="button" class="sdot" aria-label="가을 4번째 사진"></button><button type="button" class="sdot" aria-label="가을 5번째 사진"></button></div>
+<figcaption><p class="sm">가을 (9~11월)</p><h3>그라스 · 억새 · 단풍</h3></figcaption>
+</figure>
+<figure class="scard" data-ss>
+<div class="strack" tabindex="0" role="group" aria-roledescription="carousel" aria-label="겨울 사진 5장, 좌우로 넘겨 보세요">
+<div class="ss"><img src="images/farm_winter_smile.jpg" alt="눈이 쌓인 겨울날 전시장에서 빗자루를 들고 웃는 K가든센터 식구와 눈 덮인 상록 침엽수" width="1400" height="654" loading="lazy"></div>
+<div class="ss"><img src="images/season_winter_1.jpg" alt="눈 쌓인 겨울 K가든센터 전시장, 눈 맞은 초화류와 침엽수 화분이 줄지어 놓인 모습" width="1280" height="960" loading="lazy"></div>
+<div class="ss"><img src="images/season_winter_2.jpg" alt="눈 쌓인 하얀 텐트와 25번 K가든센터 간판이 보이는 한겨울 K가든센터 매장 입구" width="1280" height="960" loading="lazy"></div>
+<div class="ss"><img src="images/season_winter_3.jpg" alt="한겨울 비닐하우스 안에서 붉게 물든 어린 묘목들이 줄지어 자란 K가든센터 농장" width="1280" height="598" loading="lazy"></div>
+<div class="ss"><img src="images/season_winter_4.jpg" alt="눈 위에서 보라빛 팬지 꽃이 피어난 겨울 정원" width="1280" height="598" loading="lazy"></div>
+</div>
+<button type="button" class="sarr spv" aria-label="겨울 이전 사진">‹</button><button type="button" class="sarr snx" aria-label="겨울 다음 사진">›</button>
+<span class="snum" aria-hidden="true">1 / 5</span>
+<div class="sdots" role="group" aria-label="겨울 사진 선택"><button type="button" class="sdot on" aria-label="겨울 1번째 사진" aria-current="true"></button><button type="button" class="sdot" aria-label="겨울 2번째 사진"></button><button type="button" class="sdot" aria-label="겨울 3번째 사진"></button><button type="button" class="sdot" aria-label="겨울 4번째 사진"></button><button type="button" class="sdot" aria-label="겨울 5번째 사진"></button></div>
+<figcaption><p class="sm">겨울 (12~2월)</p><h3>상록 침엽수 · 블루아이스</h3></figcaption>
+</figure>
 </div>
 </div>
 </section>
@@ -1453,6 +1517,21 @@ document.querySelectorAll('.rail').forEach(r=>{const s=r.querySelector('.sc'),pv
   pv.addEventListener('click',()=>s.scrollBy({left:-s.clientWidth*.7,behavior:'smooth'}));
   nx.addEventListener('click',()=>s.scrollBy({left:s.clientWidth*.7,behavior:'smooth'}));
   s.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd()});
+
+/* ===== v64: 사계절 볼거리 카드 좌우 슬라이드 ===== */
+document.querySelectorAll('.scard[data-ss]').forEach(card=>{
+  const track=card.querySelector('.strack'),slides=[...track.children],dots=[...card.querySelectorAll('.sdot')],num=card.querySelector('.snum');
+  const N=slides.length;let cur=0,raf=0;
+  const mark=i=>{cur=i;dots.forEach((d,j)=>{d.classList.toggle('on',j===i);if(j===i)d.setAttribute('aria-current','true');else d.removeAttribute('aria-current')});if(num)num.textContent=(i+1)+' / '+N};
+  const go=i=>{i=((i%N)+N)%N;track.scrollTo({left:i*track.clientWidth,behavior:'smooth'});mark(i)};
+  card.querySelector('.spv').addEventListener('click',()=>go(cur-1));
+  card.querySelector('.snx').addEventListener('click',()=>go(cur+1));
+  dots.forEach((d,j)=>d.addEventListener('click',()=>go(j)));
+  track.addEventListener('scroll',()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{const i=Math.max(0,Math.min(N-1,Math.round(track.scrollLeft/track.clientWidth)));if(i!==cur)mark(i)})},{passive:true});
+  track.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();go(cur-1)}else if(e.key==='ArrowRight'){e.preventDefault();go(cur+1)}else if(e.key==='Home'){e.preventDefault();go(0)}else if(e.key==='End'){e.preventDefault();go(N-1)}});
+  addEventListener('resize',()=>{track.scrollLeft=cur*track.clientWidth});
+  mark(0);
+});
 
 /* ===== v46: 직접 문의 — 관심 수목 메모(식물 이름만) 복사 ===== */
 async function copyText(text){
