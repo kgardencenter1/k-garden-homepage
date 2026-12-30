@@ -28,4 +28,4 @@ Allow: /
 User-agent: ClaudeBot
 Allow: /
 
-Sitemap: https://kgardencenter1.github.io/k-garden-homepage/sitemap.xml
+Sitemap: https://kgardencenter.com/sitemap.xml
